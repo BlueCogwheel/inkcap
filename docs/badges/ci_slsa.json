@@ -3,8 +3,8 @@
   "color": "brightgreen",
   "label": "slsa provenance",
   "labelColor": "333333",
-  "message": "verified_ci_slsa (v1.0.0)",
-  "releaseZipSha256": "cdcbf98facfdd0e2b84175db8f3e5b130d67964df416fcdad09a7b56841c390b",
+  "message": "verified_ci_slsa (v1.0.1)",
+  "releaseZipSha256": "7b71b577d03a1e1de13a92373fe5670317dd24ea43691c7b4fb8ec481527666f",
   "schemaVersion": 1,
   "sourceDateEpoch": 1700000000
 }
