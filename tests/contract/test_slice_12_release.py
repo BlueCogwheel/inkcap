@@ -491,7 +491,7 @@ def test_bundle_manifest_and_hygiene(tmp_path: Path, monkeypatch: pytest.MonkeyP
     workflow_path = Path(manifest["slsa_workflow_path"])
     assert workflow_path.is_file()
     workflow_text = workflow_path.read_text(encoding="utf-8")
-    assert "actions/attest-build-provenance@v2" in workflow_text
+    assert "actions/attest@v4" in workflow_text
 
     sha_files = list(release_root.glob("*SHA256*")) + list(release_root.glob("*.sha256"))
     assert len(sha_files) >= 1

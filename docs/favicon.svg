@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Inkcap">
+  <style>
+    .bg { fill: #f6f4ef; stroke: #cfc8ba; }
+    .cap { fill: #1c1b18; }
+    .stem { fill: #a8382b; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1d1c19; stroke: #45423b; }
+      .cap { fill: #f0ede6; }
+      .stem { fill: #e06c5d; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="14" stroke-width="2.5"/>
+  <path class="cap" d="M32 13C19.5 13 11 22 11 32c0 2.5 2 4.5 4.5 4.5h33C51 36.5 53 34.5 53 32c0-10-8.5-19-21-19Zm0 6.5c6.9 0 12.6 4.4 14.3 10.5H17.7c1.7-6.1 7.4-10.5 14.3-10.5Z"/>
+  <rect class="stem" x="27.5" y="34" width="9" height="17" rx="3.5"/>
+</svg>

@@ -125,11 +125,17 @@ def _validate_serif_space_widths(
     """Fail closed if Serif U+0020 is too narrow or not strictly wider than U+202F."""
     errors: list[str] = []
     if "cmap" not in tt or "hmtx" not in tt or "head" not in tt:
+        missing = [tbl for tbl in ("cmap", "hmtx", "head") if tbl not in tt]
+        errors.append(
+            f"Serif font '{label}' missing required table(s) for space width check: "
+            f"{', '.join(missing)}."
+        )
         return errors
     cmap = tt.getBestCmap() or {}
     hmtx = tt["hmtx"].metrics
     upm = float(tt["head"].unitsPerEm)
     if upm <= 0:
+        errors.append(f"Serif font '{label}' has invalid unitsPerEm={upm} (must be > 0).")
         return errors
     space_gname = cmap.get(0x0020)
     if not space_gname or space_gname not in hmtx:

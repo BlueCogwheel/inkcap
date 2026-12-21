@@ -17,7 +17,7 @@
 | `device_matrix.json` | device matrix | 5 profiles | `brightgreen` |
 | `license_ofl.json` | license | OFL-1.1 | `brightgreen` |
 | `wording_firewall.json` | wording firewall | PASS | `brightgreen` |
-| `ci_slsa.json` | slsa provenance | pending_ci_release | `yellow` |
+| `ci_slsa.json` | slsa provenance | verified_ci_slsa (v1.0.2) | `brightgreen` |
 
 ## Standards & Exact Issuing Organisms
 
@@ -35,7 +35,7 @@
 | GF_Latin_Core | Google Fonts | 319-324 codepoint coverage tier | GF_Latin_Core + verified hyperglot languages |
 | OFL-1.1 | SIL International | Font license | Licensed under SIL OFL-1.1 |
 | E-Ink Optical Sharpness | Inkcap Project | 3x Laplacian sharpness metric | Measured 3x crop optical sharpness |
-| SLSA Provenance | OpenSSF / Linux Foundation (via GitHub / Sigstore) | Build provenance attestation | Pending CI release until Slice 12 |
+| SLSA Provenance | OpenSSF / Linux Foundation (via GitHub / Sigstore) | Build provenance attestation | Verified via `actions/attest@v4` on public tagged releases |
 
 ## Fontspector E-Ink Profile Override Justifications
 

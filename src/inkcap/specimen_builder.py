@@ -201,10 +201,18 @@ def _build_png_cards(pngs: list[Path]) -> str:
     return "\n".join(cards)
 
 
+_DEFAULT_ACTIVE_OT = frozenset({"liga", "kern"})
+
+
 def _build_ot_controls() -> str:
-    css_vars = ", ".join(f'"{tag}" var(--ot-{tag}, 0)' for tag in OT_FEATURE_TAGS)
+    css_vars = ", ".join(
+        f'"{tag}" var(--ot-{tag}, {1 if tag in _DEFAULT_ACTIVE_OT else 0})'
+        for tag in OT_FEATURE_TAGS
+    )
     buttons = "\n".join(
-        f'<button type="button" class="pill" data-ot="{tag}">{tag}</button>'
+        f'<button type="button" class="pill{" active" if tag in _DEFAULT_ACTIVE_OT else ""}" '
+        f'data-ot="{tag}" aria-pressed="{"true" if tag in _DEFAULT_ACTIVE_OT else "false"}">'
+        f"{tag}</button>"
         for tag in OT_FEATURE_TAGS
     )
     return (
@@ -248,25 +256,47 @@ def _build_specimen_css(
 ) -> str:
     return f"""{font_faces_css}
 :root {{
-  --bg: #F6F4EF;
-  --surface: #ECE9E1;
-  --ink: #1E1E1C;
-  --muted: #5C5B56;
-  --line: #CFCBC0;
-  --accent: #1D4ED8;
+  color-scheme: light dark;
+  --bg: oklch(0.967 0.008 85);
+  --surface: oklch(0.935 0.011 85);
+  --ink: oklch(0.220 0.006 85);
+  --muted: oklch(0.455 0.009 85);
+  --line: oklch(0.835 0.014 85);
+  --accent: oklch(0.485 0.195 262);
+  --accent-ink: oklch(0.985 0.003 85);
   {ot_var_decls};
 }}
 body[data-polarity="warm"] {{
-  --bg: #EFE7D6; --surface: #E4DAC5; --ink: #221E18; --line: #C8BDA6;
+  color-scheme: light;
+  --bg: oklch(0.928 0.024 85); --surface: oklch(0.888 0.028 85);
+  --ink: oklch(0.228 0.014 78); --muted: oklch(0.440 0.018 78);
+  --line: oklch(0.790 0.028 80); --accent: oklch(0.455 0.180 262);
 }}
 body[data-polarity="dark"] {{
-  --bg: #1E1E1C; --surface: #282825; --ink: #F2EFE8; --muted: #B6B2A8; --line: #43433E;
+  color-scheme: dark;
+  --bg: oklch(0.185 0.004 85); --surface: oklch(0.235 0.006 85);
+  --ink: oklch(0.945 0.008 85); --muted: oklch(0.755 0.010 85);
+  --line: oklch(0.365 0.008 85); --accent: oklch(0.695 0.145 258);
+  --accent-ink: oklch(0.165 0.010 258);
 }}
 * {{ box-sizing: border-box; }}
 body {{
-  margin: 0; padding: 24px; background: var(--bg); color: var(--ink);
-  font-family: 'InkcapSansSpec', sans-serif;
+  margin: 0; padding: clamp(1rem, 2.5vw, 1.75rem); background: var(--bg); color: var(--ink);
+  font-family: 'InkcapSansSpec', sans-serif; line-height: 1.5;
   -webkit-font-smoothing: grayscale; -moz-osx-font-smoothing: grayscale;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}}
+h1, h2, h3 {{ text-wrap: balance; }}
+p {{ text-wrap: pretty; }}
+:where(button, a, input):focus-visible {{
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}}
+@media (forced-colors: active) {{
+  .pill, .glyph-chip, .badge, .reading-frame, .png-card {{ border: 1px solid CanvasText; }}
+  .pill.active, .glyph-chip.active {{ background: Highlight; color: HighlightText; }}
+}}
+@media (prefers-reduced-motion: reduce) {{
+  body, .pill, .glyph-chip {{ transition: opacity 150ms ease-out !important; }}
 }}
 header {{
   display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
@@ -342,8 +372,20 @@ def build_specimen_html(
     ot_controls_html = _build_ot_controls()
     inspector_svg_html = _build_initial_inspector_svg(glyph_entries)
     max_gsub = max(gsub_sizes.values(), default=0)
-    ot_var_decls = "; ".join(f"--ot-{tag}: 0" for tag in OT_FEATURE_TAGS)
-    ot_feature_expr = ", ".join(f'"{tag}" var(--ot-{tag}, 0)' for tag in OT_FEATURE_TAGS)
+    ot_var_decls = "; ".join(
+        f"--ot-{tag}: {1 if tag in _DEFAULT_ACTIVE_OT else 0}" for tag in OT_FEATURE_TAGS
+    )
+    ot_feature_expr = ", ".join(
+        f'"{tag}" var(--ot-{tag}, {1 if tag in _DEFAULT_ACTIVE_OT else 0})'
+        for tag in OT_FEATURE_TAGS
+    )
+    initial_meta = ""
+    if glyph_entries:
+        g0 = glyph_entries[0]
+        initial_meta = (
+            f'{html.escape(str(g0["glyph_name"]))} {html.escape(str(g0["codepoint"]))}'
+            f' | adv={g0["advance_width"]} | lsb={g0["lsb"]}'
+        )
     css_text = _build_specimen_css(font_faces_css, ot_var_decls, ot_feature_expr)
     glyph_json = json.dumps(glyph_entries).replace("</", "<\\/")
     presets_json = json.dumps(_PROBE_PRESETS).replace("</", "<\\/")
@@ -361,6 +403,8 @@ def build_specimen_html(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Inkcap E-Ink Type Specimen</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.ico" sizes="32x32">
 <style>
 {css_text}
 </style>
@@ -471,7 +515,7 @@ def build_specimen_html(
     <div>
       {inspector_svg_html}
       <div id="inspector-meta"
-           style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;"></div>
+           style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;">{initial_meta}</div>
     </div>
     <div class="glyph-list">{glyph_chips}</div>
   </div>
@@ -487,7 +531,7 @@ def build_specimen_html(
 const glyphs = JSON.parse(document.getElementById('glyph-data').textContent || '[]');
 const presets = {presets_json};
 const otTags = {tags_json};
-const otState = {{}};
+const otState = {{ liga: 1, kern: 1 }};
 document.querySelectorAll('[data-polarity-btn]').forEach(btn => {{
   btn.addEventListener('click', () => {{
     document.body.dataset.polarity = btn.dataset.polarityBtn;
@@ -512,6 +556,7 @@ document.querySelectorAll('[data-ot]').forEach(btn => {{
     otState[tag] = otState[tag] ? 0 : 1;
     document.documentElement.style.setProperty('--ot-' + tag, String(otState[tag]));
     btn.classList.toggle('active', otState[tag] === 1);
+    btn.setAttribute('aria-pressed', otState[tag] === 1 ? 'true' : 'false');
     const expr = otTags.map(t => '"' + t + '" ' + (otState[t] || 0)).join(', ');
     document.getElementById('ot-css-out').textContent = 'font-feature-settings: ' + expr + ';';
   }});

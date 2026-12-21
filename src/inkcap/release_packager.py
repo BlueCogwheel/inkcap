@@ -73,7 +73,7 @@ jobs:
             dist/inkcap-release-verify/inkcap-release.zip
 
       - name: Attest build provenance (OpenSSF / Linux Foundation SLSA)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest@v4
         with:
           subject-path: |
             dist/inkcap-release/inkcap-release.zip
@@ -334,7 +334,7 @@ def _upgrade_ci_slsa_badge(
             "color": "yellow",
             "labelColor": "333333",
             "sourceDateEpoch": source_date_epoch,
-            "attestationAction": "actions/attest-build-provenance@v2",
+            "attestationAction": "actions/attest@v4",
         }
     else:
         payload = {
@@ -345,7 +345,7 @@ def _upgrade_ci_slsa_badge(
             "labelColor": "333333",
             "sourceDateEpoch": source_date_epoch,
             "releaseZipSha256": zip_sha256,
-            "attestationAction": "actions/attest-build-provenance@v2",
+            "attestationAction": "actions/attest@v4",
         }
     badge_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 

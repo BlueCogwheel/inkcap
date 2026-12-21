@@ -3,113 +3,325 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inkcap by BlueCogwheel — Specimen &amp; Accessibility Artifacts</title>
+  <meta name="description" content="Inkcap by BlueCogwheel: open-source e-ink-native typeface suite (Sans, Serif, Mono) under SIL OFL-1.1 with live specimens and hardware captures.">
+  <title>Inkcap by BlueCogwheel | E-Ink Typeface Suite &amp; Specimens</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.ico" sizes="32x32">
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f6f4ef;
-      --panel: #ffffff;
-      --border: #d9d5cc;
-      --text: #1c1b18;
-      --muted: #5c5850;
-      --accent: #2457a6;
+      --ui-bg-sub: oklch(0.935 0.009 85);
+      --ui-bg-base: oklch(0.966 0.008 85);
+      --ui-bg-surface: oklch(0.992 0.004 85);
+      --ui-border-hairline: oklch(0.220 0.008 85 / 0.14);
+      --ui-border-strong: oklch(0.220 0.008 85 / 0.28);
+      --ui-text-primary: oklch(0.205 0.007 85);
+      --ui-text-secondary: oklch(0.380 0.009 85);
+      --ui-text-muted: oklch(0.455 0.009 85);
+      --ui-accent-base: oklch(0.475 0.145 28);
+      --ui-accent-hover: oklch(0.415 0.145 28);
+      --ui-accent-contrast: oklch(0.985 0.004 85);
+      --ui-accent-tint: color-mix(in oklab, var(--ui-bg-surface), var(--ui-accent-base) 8%);
+      --ui-radius-card: 0.75rem;
+      --ui-radius-inner: 0.375rem;
+      --ui-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ui-font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      --ui-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --ui-step-title: clamp(2rem, 1.45rem + 2.4vw, 3rem);
+      --ui-step-lead: clamp(1.02rem, 0.96rem + 0.3vw, 1.15rem);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #171614;
-        --panel: #21201d;
-        --border: #3a3833;
-        --text: #f0ede6;
-        --muted: #a6a197;
-        --accent: #7da8f0;
+        --ui-bg-sub: oklch(0.145 0.004 85);
+        --ui-bg-base: oklch(0.180 0.005 85);
+        --ui-bg-surface: oklch(0.220 0.007 85);
+        --ui-border-hairline: oklch(1 0 0 / 0.12);
+        --ui-border-strong: oklch(1 0 0 / 0.24);
+        --ui-text-primary: oklch(0.955 0.005 85);
+        --ui-text-secondary: oklch(0.840 0.007 85);
+        --ui-text-muted: oklch(0.755 0.009 85);
+        --ui-accent-base: oklch(0.710 0.135 28);
+        --ui-accent-hover: oklch(0.765 0.125 28);
+        --ui-accent-contrast: oklch(0.160 0.008 28);
+        --ui-accent-tint: color-mix(in oklab, var(--ui-bg-surface), var(--ui-accent-base) 12%);
       }
     }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: var(--ui-font-sans);
+      background: var(--ui-bg-base);
+      color: var(--ui-text-primary);
+      line-height: 1.55;
+      accent-color: var(--ui-accent-base);
+      font-weight: 400;
     }
-    main {
-      max-width: 720px;
-      margin: 3rem auto;
-      padding: 0 1.25rem;
+    @media (prefers-color-scheme: dark) {
+      body { font-weight: 430; }
+    }
+    .skip-link:where(:not(:focus-within, :active)) {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      white-space: nowrap;
+    }
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 50;
+      padding: 0.6rem 0.95rem;
+      background: var(--ui-accent-base);
+      color: var(--ui-accent-contrast);
+      border-radius: var(--ui-radius-inner);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    :where(a):focus-visible {
+      outline: 2px solid var(--ui-accent-base);
+      outline-offset: 3px;
+    }
+    .shell {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 1.75rem);
+    }
+    header.masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--ui-border-hairline);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--ui-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ui-text-muted);
+      margin-bottom: 0.6rem;
     }
     h1 {
-      margin: 0 0 0.25rem;
-      font-size: 2rem;
+      margin: 0;
+      font-family: var(--ui-font-serif);
+      font-size: var(--ui-step-title);
       letter-spacing: -0.02em;
+      line-height: 1.08;
+      text-wrap: balance;
     }
     .subtitle {
-      margin: 0 0 2rem;
-      color: var(--muted);
+      margin: 0.65rem 0 0;
+      max-width: 58ch;
+      font-size: var(--ui-step-lead);
+      color: var(--ui-text-secondary);
+      text-wrap: pretty;
+    }
+    .release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      background: var(--ui-accent-base);
+      color: var(--ui-accent-contrast);
+      border-radius: var(--ui-radius-inner);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 150ms ease-out;
+      white-space: nowrap;
+    }
+    .release-pill:hover {
+      background: var(--ui-accent-hover);
+      transition-duration: 0s;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+      gap: 0.75rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .metric {
+      padding: 0.85rem 1rem;
+      background: var(--ui-bg-sub);
+      border: 1px solid var(--ui-border-hairline);
+      border-radius: var(--ui-radius-card);
+    }
+    .metric-val {
+      font-family: var(--ui-font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-text-primary);
+    }
+    .metric-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ui-text-muted);
+      margin-top: 0.15rem;
+    }
+    h2 {
+      margin: 0 0 0.85rem;
+      font-family: var(--ui-font-serif);
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
     }
     .links {
       display: grid;
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+      gap: 0.85rem;
     }
-    a.card {
-      display: block;
-      padding: 1rem 1.25rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text);
+    a.artifact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1.1rem 1.2rem;
+      background: var(--ui-bg-surface);
+      border: 1px solid var(--ui-border-hairline);
+      border-radius: var(--ui-radius-card);
+      color: var(--ui-text-primary);
       text-decoration: none;
+      transition: border-color 150ms ease-out, background-color 150ms ease-out;
     }
-    a.card:hover {
-      border-color: var(--accent);
+    a.artifact:hover {
+      border-color: var(--ui-accent-base);
+      background: var(--ui-accent-tint);
+      transition-duration: 0s;
     }
-    a.card strong {
-      display: block;
-      color: var(--accent);
-      margin-bottom: 0.15rem;
+    a.artifact .tag {
+      font-family: var(--ui-font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ui-text-muted);
+    }
+    a.artifact strong {
+      color: var(--ui-accent-base);
+      font-size: 1rem;
+      font-weight: 650;
+    }
+    a.artifact p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ui-text-secondary);
+      text-wrap: pretty;
+    }
+    code {
+      font-family: var(--ui-font-mono);
+      font-size: 0.85em;
+      background: var(--ui-bg-sub);
+      padding: 0.08rem 0.32rem;
+      border-radius: var(--ui-radius-inner);
     }
     footer {
-      margin-top: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--ui-border-hairline);
       font-size: 0.875rem;
-      color: var(--muted);
+      color: var(--ui-text-muted);
+      max-width: 68ch;
+      text-wrap: pretty;
     }
     footer a {
-      color: var(--accent);
+      color: var(--ui-accent-base);
+      text-underline-offset: 2px;
+    }
+    @media (forced-colors: active) {
+      a.artifact, .metric, .release-pill { border: 1px solid CanvasText; }
+      a.artifact:hover { border-color: Highlight; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      a.artifact, .release-pill { transition: opacity 150ms ease-out !important; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Inkcap</h1>
-    <p class="subtitle">by BlueCogwheel &middot; E-ink-native typeface suite (SIL OFL-1.1)</p>
-    <div class="links">
-      <a class="card" href="./inkcap_full_showcase.html">
-        <strong>Full Typeface Showcase</strong>
-        Interactive specimen covering Inkcap Sans, Serif, and Mono across all device profiles.
+  <a href="#artifacts" class="skip-link">Skip to artifacts</a>
+  <div class="shell">
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">BlueCogwheel &middot; SIL OFL-1.1 &middot; v1.0.2</div>
+        <h1>Inkcap</h1>
+        <p class="subtitle">
+          An e-ink-native typeface suite spanning Sans, Serif, and Mono cuts engineered for
+          1-bit pocket readers, 300 PPI Carta displays, Kaleido color panels, and variable KOReader builds.
+        </p>
+      </div>
+      <a class="release-pill" href="https://github.com/BlueCogwheel/inkcap/releases/tag/v1.0.2">
+        Download v1.0.2 (60 fonts)
       </a>
-      <a class="card" href="./specimen_vector.html">
-        <strong>Vector Specimen Sheet</strong>
-        Multi-size reading and optical sharpness specimen for static vector TTF builds.
-      </a>
-      <a class="card" href="./images/hardware_showcase_x4_pro.png">
-        <strong>Xteink X4 Pro Real-Hardware Sheet (1-Bit)</strong>
-        Native 1:1 480x800 CrossPoint captures across Serif, Sans, Mono, .cpfont v4, and Dark Mode.
-      </a>
-      <a class="card" href="./images/hardware_showcase_kindle_pw6.png">
-        <strong>Kindle Paperwhite SE Real-Hardware Sheet (300 PPI)</strong>
-        Carta 1300 and KOReader captures verifying v1.0.1 Serif word spacing, kerning, and multilingual glyphs.
-      </a>
-      <a class="card" href="./badges/build_ci.json">
-        <strong>Live Shields.io Badge JSON Endpoints</strong>
-        Machine-readable conformance payloads served from <code>/badges/*.json</code>.
-      </a>
-      <a class="card" href="https://github.com/BlueCogwheel/inkcap">
-        <strong>GitHub Repository</strong>
-        Source code, build pipeline, releases, and SLSA build provenance verification.
-      </a>
-    </div>
+    </header>
+
+    <main>
+      <div class="metrics" aria-label="Release composition">
+        <div class="metric">
+          <div class="metric-val">42 TTF</div>
+          <div class="metric-label">36 Static + 6 Variable</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">18 .cpfont</div>
+          <div class="metric-label">Xteink v4 Packs</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">5 Profiles</div>
+          <div class="metric-label">Isolated Target Folders</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">12 / 12</div>
+          <div class="metric-label">Live Conformance Badges</div>
+        </div>
+      </div>
+
+      <h2 id="artifacts" tabindex="-1">Interactive Specimens &amp; Verification</h2>
+      <div class="links">
+        <a class="artifact" href="./inkcap_full_showcase.html">
+          <span class="tag">Interactive Lab</span>
+          <strong>Full Typeface Showcase</strong>
+          <p>Long-form reading room across Sans, Serif, and Mono with live OpenType toggles, VF sliders, and device profile comparison.</p>
+        </a>
+        <a class="artifact" href="./specimen_vector.html">
+          <span class="tag">Vector Proof</span>
+          <strong>Vector Specimen Sheet</strong>
+          <p>Multi-size 8&ndash;18 pt waterfall, ghost overlay, contour inspector, and nearest-neighbor raster proofs for static TTF cuts.</p>
+        </a>
+        <a class="artifact" href="./images/hardware_showcase_x4_pro.png">
+          <span class="tag">Hardware &middot; 1-Bit</span>
+          <strong>Xteink X4 Pro Capture Sheet</strong>
+          <p>Native 1:1 480&times;800 CrossPoint captures verifying Serif, Sans, Mono, .cpfont v4, and dark polarity legibility.</p>
+        </a>
+        <a class="artifact" href="./images/hardware_showcase_kindle_pw6.png">
+          <span class="tag">Hardware &middot; 300 PPI</span>
+          <strong>Kindle Paperwhite SE Capture Sheet</strong>
+          <p>Carta 1300 and KOReader captures verifying word spacing, legacy kerning fallback, and multilingual diacritics.</p>
+        </a>
+        <a class="artifact" href="./badges/ci_slsa.json">
+          <span class="tag">Provenance</span>
+          <strong>Live Shields.io Badge Endpoints</strong>
+          <p>Machine-readable conformance payloads served directly from <code>/badges/*.json</code> with SLSA attestation status.</p>
+        </a>
+        <a class="artifact" href="https://github.com/BlueCogwheel/inkcap">
+          <span class="tag">Source &amp; Releases</span>
+          <strong>GitHub Repository</strong>
+          <p>Deterministic build pipeline, Fontspector profile overrides, issue tracker, and SHA-256 checksums for every release.</p>
+        </a>
+      </div>
+    </main>
+
     <footer>
       Automated conformance measurements are transparent self-attestations, not third-party certifications.
-      Licensed under <a href="https://github.com/BlueCogwheel/inkcap/blob/main/OFL.txt">SIL OFL-1.1</a>.
+      See <a href="./CERTIFICATION.md">CERTIFICATION.md</a> and
+      <a href="https://github.com/BlueCogwheel/inkcap/blob/main/OFL.txt">SIL OFL-1.1</a> for scope and license terms.
     </footer>
-  </main>
+  </div>
 </body>
 </html>

@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-21
+
+### Fixed
+- Fixed unescaped double quotes inside inline `style="..."` on `docs/inkcap_full_showcase.html` so `zero`, `tnum`, and `ss01` OpenType buttons and `VF Weight` / `VF Serif opsz` sliders properly update computed typography without flattening `<strong>`/`<h2>` weights.
+- Renamed CI-built release archive in `.github/workflows/release.yml` to `inkcap-<tag>-source.zip` and attached the deterministic `inkcap-v1.0.2-fonts.zip` bundle containing all 60 compiled font binaries (42 TTFs + 18 `.cpfont`s) across all 5 device folders.
+- Updated `docs/inkcap_full_showcase.html` profile weights (`390/660`, `420/700`, `460/730`) and SLSA provenance scorecard status (`verified_ci_slsa (v1.0.2)`).
+- Enabled `liga` and `kern` by default in `src/inkcap/specimen_builder.py` and `docs/specimen_vector.html`, with `.active` and `aria-pressed="true"` state.
+- Populated `#inspector-meta` immediately on load in `src/inkcap/specimen_builder.py` and `docs/specimen_vector.html`.
+- Hardened `src/inkcap/release_validator.py:_validate_serif_space_widths()` to fail closed when `cmap`/`hmtx`/`head` tables are missing or `unitsPerEm <= 0`.
+- Updated `src/inkcap/release_packager.py`, `docs/CERTIFICATION.md`, `SECURITY.md`, and `tests/contract/test_slice_12_release.py` to align with `actions/attest@v4` and `v1.0.2` assets.
+
+### Added
+- Crisp `docs/favicon.svg` and multi-size `docs/favicon.ico` linked across all three GitHub Pages HTML files (zero 404 console errors).
+
+### Changed
+- Upgraded `docs/index.html`, `docs/inkcap_full_showcase.html`, and `docs/specimen_vector.html` with OKLCH color tokens, dark-mode `color-scheme` support, `:focus-visible` outlines, `forced-colors` fallbacks, `prefers-reduced-motion` opacity fades, `text-wrap: balance`/`pretty`, and accessible `aria-pressed` toggle states.
+
 ## [1.0.1] - 2026-12-21
 
 ### Fixed

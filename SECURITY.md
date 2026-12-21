@@ -23,7 +23,8 @@ Download the release artifact and `SHA256SUMS.txt` from [GitHub Releases](https:
 sha256sum -c SHA256SUMS.txt
 
 # Windows PowerShell
-Get-FileHash .\inkcap-v1.0.0-source.zip -Algorithm SHA256
+Get-FileHash .\inkcap-v1.0.2-fonts.zip -Algorithm SHA256
+Get-FileHash .\inkcap-v1.0.2-source.zip -Algorithm SHA256
 ```
 
 ### 2. Verify SLSA Build Provenance (GitHub CLI)
