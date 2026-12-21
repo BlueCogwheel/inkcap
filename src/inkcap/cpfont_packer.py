@@ -737,7 +737,7 @@ def pack_cpfont_v4(
         buf.extend(toc_entries)
         buf.extend(body)
 
-        out_path = target_dir / f"{family_slug}-{pt}pt.cpfont"
+        out_path = target_dir / f"{family_slug}_{pt}.cpfont"
         out_path.write_bytes(bytes(buf))
         written.append(out_path)
 

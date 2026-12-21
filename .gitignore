@@ -16,6 +16,7 @@ build/
 dist/
 reference_library/
 .hyperglot-cache
+x4_pro_screenshots*/
 
 # Python virtual environments & caches
 .venv/

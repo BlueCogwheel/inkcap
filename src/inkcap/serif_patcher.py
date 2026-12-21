@@ -36,7 +36,9 @@ _GREEK_TONOS_CODEPOINTS: tuple[int, ...] = (
     0x03CD,
     0x03CE,
 )
-_DEFAULT_THETA_EFF_DEG: float = 7.0
+_DEFAULT_THETA_EFF_DEG: float = 8.2
+_SERIF_UPRIGHT_SPACE_UPM_RATIO: float = 0.240  # 240u @ 1000 UPM
+_SERIF_ITALIC_SPACE_UPM_RATIO: float = 0.255  # 255u @ 1000 UPM
 
 
 def _cu2qu_max_err(upm: int) -> float:
@@ -705,11 +707,31 @@ def _ensure_kai_case_counterpart(font: TTFont) -> bool:
     return True
 
 
+def _normalize_serif_space_widths(font: TTFont, is_italic: bool) -> dict[str, int]:
+    """Set U+0020 and U+00A0 advance widths to 24.0% (upright) or 25.5% (italic) of UPM."""
+    if "cmap" not in font or "hmtx" not in font or "head" not in font:
+        return {}
+    cmap = font.getBestCmap() or {}
+    hmtx = font["hmtx"]
+    upm = int(font["head"].unitsPerEm)
+    ratio = _SERIF_ITALIC_SPACE_UPM_RATIO if is_italic else _SERIF_UPRIGHT_SPACE_UPM_RATIO
+    target_adv = int(round(ratio * upm))
+    updated: dict[str, int] = {}
+    for cp in (0x0020, 0x00A0):
+        gname = cmap.get(cp)
+        if gname and gname in hmtx.metrics:
+            _old_adv, lsb = hmtx.metrics[gname]
+            hmtx.metrics[gname] = (target_adv, int(lsb))
+            updated[f"U+{cp:04X}"] = target_adv
+    return updated
+
+
 def _build_literata_kern_deltas(font: TTFont, is_italic: bool) -> dict[tuple[str, str], int]:
     """Compute targeted delta adjustments for Literata #53, H e, S k, italic d ., and AV/A*."""
     targets: dict[tuple[str, str], int] = {
         ("H", "e"): 0 if not is_italic else 4,
         ("S", "k"): -8,
+        ("k", "comma"): -24,
     }
     if is_italic:
         targets[("d", "period")] = -20
@@ -800,6 +822,7 @@ def _patch_single_style(
             font["hhea"].caretSlopeRise = 1
 
         zero_width_fixed = _fix_zero_width_bases(font)
+        space_widths = _normalize_serif_space_widths(font, is_italic=is_italic)
         kai_added = _ensure_kai_case_counterpart(font)
         sc_extra = polish_helpers.complete_small_caps_coverage(
             font, scale_x=0.82, scale_y=0.78
@@ -820,6 +843,7 @@ def _patch_single_style(
             "shear": shear_info,
             "kern_pairs_adjusted": kern_pairs_added,
             "zero_width_fixed": zero_width_fixed,
+            "space_widths": space_widths,
             "kai_capital_added": kai_added,
             "sc_extra": sc_extra,
             "greek_tonos_present": greek_tonos_present,

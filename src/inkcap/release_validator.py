@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import struct
 from pathlib import Path
@@ -39,6 +40,11 @@ REQUIRED_ARTIFACTS: tuple[str, ...] = (
 )
 MAX_FAMILY_NAME_CHARS = 16
 MAX_STATIC_CUTS_PER_FAMILY = 4
+MAX_GSUB_BYTES = 48 * 1024
+MIN_SERIF_UPRIGHT_SPACE_RATIO = 0.230
+MIN_SERIF_ITALIC_SPACE_RATIO = 0.245
+CPFONT_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+_([1-9][0-9]{0,2})\.cpfont$")
+_BAD_FAMILY_SUFFIX_RE = re.compile(r"(?:_ttf|-ttf|-carta\d*|-kaleido\d*)$", re.IGNORECASE)
 CPFONT_HEADER_FMT = "<8sHHB19x"
 CPFONT_MAGIC = b"CPFONT\x00\x00"
 CPFONT_VERSION = 4
@@ -106,6 +112,45 @@ def _validate_colocation(release_root: Path) -> list[str]:
         if leaked_ttf:
             errors.append(
                 f"xteink_cpfont_v4 must not contain .ttf files (found {len(leaked_ttf)})."
+            )
+    return errors
+
+
+def _validate_serif_space_widths(
+    tt: TTFont,
+    label: str,
+    *,
+    is_italic: bool,
+) -> list[str]:
+    """Fail closed if Serif U+0020 is too narrow or not strictly wider than U+202F."""
+    errors: list[str] = []
+    if "cmap" not in tt or "hmtx" not in tt or "head" not in tt:
+        return errors
+    cmap = tt.getBestCmap() or {}
+    hmtx = tt["hmtx"].metrics
+    upm = float(tt["head"].unitsPerEm)
+    if upm <= 0:
+        return errors
+    space_gname = cmap.get(0x0020)
+    if not space_gname or space_gname not in hmtx:
+        errors.append(f"Serif font '{label}' missing U+0020 (space) advance metric.")
+        return errors
+    space_adv = int(hmtx[space_gname][0])
+    space_ratio = space_adv / upm
+    min_ratio = MIN_SERIF_ITALIC_SPACE_RATIO if is_italic else MIN_SERIF_UPRIGHT_SPACE_RATIO
+    style_lbl = "italic" if is_italic else "upright"
+    if space_ratio < min_ratio - 1e-9:
+        errors.append(
+            f"Serif {style_lbl} font '{label}' U+0020 width {space_adv}u "
+            f"({space_ratio * 100:.1f}% UPM) < minimum {min_ratio * 100:.1f}% UPM."
+        )
+    u202f_gname = cmap.get(0x202F)
+    if u202f_gname and u202f_gname in hmtx:
+        u202f_adv = int(hmtx[u202f_gname][0])
+        if space_adv <= u202f_adv:
+            errors.append(
+                f"Serif font '{label}' inverted space hierarchy: "
+                f"U+0020 ({space_adv}u) <= U+202F ({u202f_adv}u)."
             )
     return errors
 
@@ -184,12 +229,64 @@ def _validate_static_folder(folder_path: Path, folder_name: str) -> list[str]:
                     f"Family name '{family}' exceeds {MAX_FAMILY_NAME_CHARS} chars "
                     f"({len(family)}) in {folder_name}/{ttf_path.name}."
                 )
+            if _BAD_FAMILY_SUFFIX_RE.search(family):
+                errors.append(
+                    f"Family name '{family}' contains forbidden profile/test suffix "
+                    f"in {folder_name}/{ttf_path.name}."
+                )
             for tag in FORBIDDEN_STATIC_TABLES:
                 if tag in tt:
                     errors.append(
                         f"Static font '{folder_name}/{ttf_path.name}' retains forbidden "
                         f"table '{tag}'."
                     )
+            is_mono = (
+                "mono" in family.lower()
+                or "mono" in ttf_path.stem.lower()
+                or bool("post" in tt and getattr(tt["post"], "isFixedPitch", 0))
+            )
+            if not is_mono and "kern" not in tt:
+                errors.append(
+                    f"Static font '{folder_name}/{ttf_path.name}' missing required legacy "
+                    "'kern' table."
+                )
+            if "GSUB" in tt:
+                gsub_bytes = len(tt.getTableData("GSUB"))
+                if gsub_bytes > MAX_GSUB_BYTES:
+                    errors.append(
+                        f"Static font '{folder_name}/{ttf_path.name}' GSUB size "
+                        f"{gsub_bytes} B exceeds {MAX_GSUB_BYTES} B limit."
+                    )
+            if "post" in tt and "hhea" in tt:
+                italic_angle = float(tt["post"].italicAngle)
+                abs_angle = abs(italic_angle)
+                stem_lower = ttf_path.stem.lower()
+                if "italic" in stem_lower:
+                    is_serif = "serif" in family.lower() or "serif" in stem_lower
+                    min_angle = 6.0 if is_serif else 10.0
+                    if abs_angle < min_angle:
+                        errors.append(
+                            f"Italic font '{folder_name}/{ttf_path.name}' has "
+                            f"|post.italicAngle|={abs_angle:.2f} deg < {min_angle:.1f} deg."
+                        )
+                rise = int(tt["hhea"].caretSlopeRise)
+                run = int(tt["hhea"].caretSlopeRun)
+                if rise != 0:
+                    caret_deg = abs(math.degrees(math.atan(run / rise)))
+                    if abs(caret_deg - abs_angle) > 0.1:
+                        errors.append(
+                            f"Font '{folder_name}/{ttf_path.name}' caret slope "
+                            f"({caret_deg:.2f} deg) disagrees with |post.italicAngle| "
+                            f"({abs_angle:.2f} deg) by > 0.1 deg."
+                        )
+            if "serif" in family.lower() or "serif" in ttf_path.stem.lower():
+                errors.extend(
+                    _validate_serif_space_widths(
+                        tt,
+                        f"{folder_name}/{ttf_path.name}",
+                        is_italic="italic" in ttf_path.stem.lower(),
+                    )
+                )
             errors.extend(_validate_ribbi_matrix(tt, f"{folder_name}/{ttf_path.name}"))
             if "cmap" in tt:
                 subtables = {(t.platformID, t.platEncID, t.format) for t in tt["cmap"].tables}
@@ -222,6 +319,12 @@ def _validate_cpfont_folder(cp_dir: Path) -> list[str]:
         errors.append("xteink_cpfont_v4 contains no .cpfont files.")
         return errors
     for cp_path in cp_files:
+        match = CPFONT_FILENAME_RE.match(cp_path.name)
+        if match is None or not (1 <= int(match.group(1)) <= 255):
+            errors.append(
+                f"Invalid .cpfont filename 'xteink_cpfont_v4/{cp_path.name}': "
+                "must match <Family>_<size>.cpfont with 1 <= size <= 255."
+            )
         raw = cp_path.read_bytes()
         if not verify_cpfont_header(raw[:32]):
             errors.append(
@@ -250,6 +353,62 @@ def _validate_variable_folder(vf_dir: Path) -> list[str]:
                         f"Variable font 'koreader_variable/{ttf_path.name}' missing "
                         f"required table '{req_tag}'."
                     )
+            stem_lower = ttf_path.stem.lower()
+            is_serif = "serif" in family.lower() or "serif" in stem_lower
+            if "post" in tt and "hhea" in tt:
+                italic_angle = float(tt["post"].italicAngle)
+                abs_angle = abs(italic_angle)
+                if is_serif and "italic" in stem_lower and abs_angle < 6.0:
+                    errors.append(
+                        f"Variable italic font 'koreader_variable/{ttf_path.name}' has "
+                        f"|post.italicAngle|={abs_angle:.2f} deg < 6.0 deg."
+                    )
+                rise = int(tt["hhea"].caretSlopeRise)
+                run = int(tt["hhea"].caretSlopeRun)
+                if rise != 0:
+                    caret_deg = abs(math.degrees(math.atan(run / rise)))
+                    if abs(caret_deg - abs_angle) > 0.1:
+                        errors.append(
+                            f"Variable font 'koreader_variable/{ttf_path.name}' caret slope "
+                            f"({caret_deg:.2f} deg) disagrees with |post.italicAngle| "
+                            f"({abs_angle:.2f} deg) by > 0.1 deg."
+                        )
+            if is_serif:
+                cmap = tt.getBestCmap() or {}
+                if 0x03CF not in cmap:
+                    errors.append(
+                        f"Variable serif font 'koreader_variable/{ttf_path.name}' missing "
+                        "required U+03CF (Greek Capital Kai Symbol)."
+                    )
+                is_italic_vf = "italic" in stem_lower
+                errors.extend(
+                    _validate_serif_space_widths(
+                        tt,
+                        f"koreader_variable/{ttf_path.name}",
+                        is_italic=is_italic_vf,
+                    )
+                )
+                if "fvar" in tt:
+                    raw_fvar = tt.getTableData("fvar") if tt.reader is not None else b""
+                    if raw_fvar != b"\x00" * 16 and hasattr(tt["fvar"], "axes"):
+                        from fontTools.varLib import instancer
+
+                        axis_tags = {a.axisTag for a in tt["fvar"].axes}
+                        if "opsz" in axis_tags and "wght" in axis_tags:
+                            for wght in (400, 700):
+                                inst = instancer.instantiateVariableFont(
+                                    tt,
+                                    {"opsz": 16.0, "wght": float(wght)},
+                                    inplace=False,
+                                    updateFontNames=False,
+                                )
+                                errors.extend(
+                                    _validate_serif_space_widths(
+                                        inst,
+                                        f"koreader_variable/{ttf_path.name}@opsz=16,wght={wght}",
+                                        is_italic=is_italic_vf,
+                                    )
+                                )
     return errors
 
 

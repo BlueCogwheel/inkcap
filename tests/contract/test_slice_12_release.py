@@ -129,6 +129,28 @@ def _write_ttf(
     fb.setupPost()
     tt = fb.font
     tt["head"].macStyle = mac_style
+    if "italic" in subfamily_name.lower():
+        angle = 8.2 if "serif" in family_name.lower() else 12.0
+        tt["post"].italicAngle = -angle
+        tt["hhea"].caretSlopeRise = 1000
+        tt["hhea"].caretSlopeRun = round(
+            1000 * __import__("math").tan(__import__("math").radians(angle))
+        )
+    else:
+        tt["post"].italicAngle = 0.0
+        tt["hhea"].caretSlopeRise = 1
+        tt["hhea"].caretSlopeRun = 0
+    if not include_fvar:
+        kern = newTable("kern")
+        kern.version = 0
+        subtable = __import__(
+            "fontTools.ttLib.tables._k_e_r_n", fromlist=["KernTable_format_0"]
+        ).KernTable_format_0()
+        subtable.version = 0
+        subtable.coverage = 1
+        subtable.kernTable = {("A", "a"): -10}
+        kern.kernTables = [subtable]
+        tt["kern"] = kern
 
     if include_fvar:
         tt["name"].setName("Weight", 256, 3, 1, 0x409)
@@ -200,7 +222,7 @@ def _populate_valid_release_tree(root: Path, family_name: str = "Inkcap Sans") -
     cp_dir = root / "xteink_cpfont_v4"
     cp_dir.mkdir(parents=True, exist_ok=True)
     for pt in (8, 10, 12, 14, 16, 18):
-        (cp_dir / f"{slug}-{pt}pt.cpfont").write_bytes(_make_cpfont_header() + b"\x00" * 32)
+        (cp_dir / f"{slug}_{pt}.cpfont").write_bytes(_make_cpfont_header() + b"\x00" * 32)
 
     _write_ttf(
         root / "koreader_variable" / f"{slug}-VF.ttf",

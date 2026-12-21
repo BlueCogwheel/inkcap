@@ -448,7 +448,7 @@ def test_pack_cpfont_honors_recipe_and_invokes_standard_qc(tmp_path: Path) -> No
     )
     assert rc == 0
     packed = sorted(out_dir.glob("*.cpfont"))
-    assert [p.name for p in packed] == ["RemTest-10pt.cpfont", "RemTest-12pt.cpfont"]
+    assert [p.name for p in packed] == ["RemTest_10.cpfont", "RemTest_12.cpfont"]
     assert list(out_dir.glob("*.ttf")) == []
     for p in packed:
         dec = cpfont_packer.decode_cpfont_v4(p)

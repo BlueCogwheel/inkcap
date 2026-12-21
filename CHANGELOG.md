@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-21
+
+### Fixed
+- Fixed a static profile bypass in `src/inkcap/release_packager.py` so all 4 release folders (including KOReader variable fonts) ship patched `-8.2°` Serif Italic/BoldItalic, `U+03CF`/`U+02BB`, custom glyphs, and legacy `kern` tables.
+- Widened Serif `U+0020` and `U+00A0` word spaces to `240u` upright and `255u` italic across all Static, Variable (`opsz=12..28`), and `.cpfont` cuts, eliminating justified italic word-spacing collapse and enforcing `U+0020 > U+202F`.
+- Synced `("k", "comma") = -24` kerning to both Static and Variable Serif cuts.
+- Rebalanced the 1-bit optical weight ladder (`Carta 1300 390/660 < Xteink 420/700 < Kaleido 3 460/730`) for open counters and strong Bold contrast on 1-bit EPDs.
+- Switched `.cpfont` v4 output filenames to canonical CrossPoint auto-discovery naming (`<Family>_<size>.cpfont`).
+
+### Added
+- Real-hardware contact sheets in `docs/images/` for Xteink X4 Pro (native 1:1 1-bit monochrome) and Kindle Paperwhite SE (300 PPI Carta 1300 + KOReader).
+- Regression tests covering Serif space widening, `k,` kerning parity, and X4 Pro optical ladder/filename fixes (`tests/unit/test_kpw6_space_and_kern_fixes.py`, `tests/unit/test_x4_pro_fixes.py`).
+
+### Changed
+- Clarified 1-flavor-per-device Quick Install instructions and added Dark Mode `>= 12pt` guidance in `README.md`.
+- Embedded the dual-device real-hardware showcase in `README.md` and `docs/index.html`.
+- Scoped `.github/workflows/ci.yml` and `.github/workflows/pages.yml` to manual `workflow_dispatch` triggers.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

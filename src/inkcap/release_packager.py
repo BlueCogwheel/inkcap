@@ -186,7 +186,11 @@ def _find_static_source_ttfs(exported_dir: Path, folder_name: str) -> list[Path]
     )
 
 
-def _populate_device_folders(exported_dir: Path, release_root: Path) -> str:
+def _populate_device_folders(
+    exported_dir: Path,
+    release_root: Path,
+    recipe: BuildRecipe | None = None,
+) -> str:
     same_root = exported_dir.resolve() == release_root.resolve()
     for folder in release_validator.RELEASE_FOLDERS:
         target = release_root / folder
@@ -204,8 +208,8 @@ def _populate_device_folders(exported_dir: Path, release_root: Path) -> str:
                 _copy_if_different(src, dst)
                 _strip_static_vf_tables(dst)
         else:
-            # Generate genuinely distinct optical-weight static cuts from real VF masters
-            variant_profiles.build_static_optical_profile_dir(folder, dst_dir)
+            # Generate genuinely distinct, patched optical-weight static cuts from real VF masters
+            variant_profiles.build_static_optical_profile_dir(folder, dst_dir, recipe=recipe)
 
     cp_src_dir = exported_dir / "xteink_cpfont_v4"
     if not cp_src_dir.is_dir():
@@ -410,7 +414,7 @@ def build_release_bundle(
             prior_zip.unlink()
     release_path.mkdir(parents=True, exist_ok=True)
 
-    vf_mode = _populate_device_folders(exported_path, release_path)
+    vf_mode = _populate_device_folders(exported_path, release_path, recipe=recipe)
     _bundle_companion_artifacts(exported_path, release_path)
     workflow_path = _write_slsa_workflow(release_path)
 

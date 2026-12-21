@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import zlib
 from collections.abc import Callable
 from pathlib import Path
@@ -18,13 +19,17 @@ EULER_PARITY_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345
 CLOSED_COUNTER_CHARS = "abdegopqABDOPQR0689"
 
 
+_CPFONT_STEM_RE = re.compile(r"^([A-Za-z0-9._-]+)_([1-9][0-9]{0,2})$")
+
+
 def _parse_cpfont_filename(path: Path) -> tuple[str, int]:
-    """Extract (family_slug, pt_size) from '<slug>-<N>pt.cpfont'."""
+    """Extract (family_slug, pt_size) from canonical '<slug>_<size>.cpfont'."""
     stem = path.stem
-    if "-" in stem:
-        prefix, tail = stem.rsplit("-", 1)
-        if tail.endswith("pt") and tail[:-2].isdigit():
-            return (prefix, int(tail[:-2]))
+    match = _CPFONT_STEM_RE.match(stem)
+    if match is not None:
+        size = int(match.group(2))
+        if 1 <= size <= 255:
+            return (match.group(1), size)
     return (stem, 0)
 
 

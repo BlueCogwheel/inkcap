@@ -23,40 +23,66 @@ An open-source, e-ink-native typeface family and deterministic build/verificatio
 
 ---
 
+## Real E-Ink Hardware Showcase
+
+Unedited framebuffer captures from real e-ink hardware running the `v1.0.1` release builds.
+
+### Xteink X4 Pro (480x800, 1-Bit Monochrome, CrossPoint)
+
+Native `1:1` pixel parity covering Serif/Sans/Mono vector cuts, bitmap `.cpfont` v4, the 3-profile optical weight ladder (`390/660`, `420/700`, `460/730`), and recommended `12pt` Dark Mode prose.
+
+![Inkcap real 1-bit monochrome captures on Xteink X4 Pro](./docs/images/hardware_showcase_x4_pro.png)
+
+### Kindle Paperwhite SE (1272x1696, 300 PPI Carta 1300, KOReader)
+
+Verified Serif VF and Carta 1300 Static cuts with widened `240u`/`255u` word spacing, synced `k,` kerning, Greek kai (`Ϗ`/`ϗ`), and French guillemets, paired with Sans VF and Mono VF on the same 300 PPI panel.
+
+![Inkcap real 300 PPI captures on Kindle Paperwhite SE](./docs/images/hardware_showcase_kindle_pw6.png)
+
+---
+
 ## Device Profiles
 
 Inkcap ships dedicated builds tuned for the contrast, DPI, and rendering stacks of common e-readers:
 
 | Profile | Format | Target Weight (Reg / Bold) | Notes |
 | :--- | :--- | :--- | :--- |
-| `xteink_vector_ttf` | Static TTF | 460 / 660 | Minimal `gasp` v1, vertical grid-fit hints, `cpsp` stripped, dual `kern` + `GPOS` |
-| `xteink_cpfont_v4` | Bitmap `.cpfont` v4 | 460 / 660 | Pre-rasterized bitmap format for ESP32-C3 CrossPoint firmware |
-| `carta_1300_static` | Static TTF | 425 / 645 | Balanced stroke weight for high-contrast Carta 1300 monochrome panels |
-| `kaleido_3_heavy_static` | Static TTF | 480 / 690 | Slightly heavier stems to counter Kaleido 3 color-filter attenuation |
+| `xteink_vector_ttf` | Static TTF | 420 / 700 | Minimal `gasp` v1, vertical grid-fit hints, `cpsp` stripped, dual `kern` + `GPOS` |
+| `xteink_cpfont_v4` | Bitmap `.cpfont` v4 | 460 / 730 | Pre-rasterized bitmap format for ESP32-C3 CrossPoint firmware (`<Family>_<size>.cpfont`) |
+| `carta_1300_static` | Static TTF | 390 / 660 | Balanced stroke weight for high-contrast Carta 1300 monochrome panels |
+| `kaleido_3_heavy_static` | Static TTF | 460 / 730 | Slightly heavier stems to counter Kaleido 3 color-filter attenuation |
 | `koreader_variable` | Variable TTF | `wght` (+ `opsz` Serif) | Full variable masters with `gvar`, `HVAR`, and `STAT` for KOReader |
 
 ## Quick Install
 
 Download the latest release bundle from [GitHub Releases](https://github.com/BlueCogwheel/inkcap/releases) and verify its checksum and SLSA provenance (see [SECURITY.md](./SECURITY.md)).
 
+> **Copy ONLY the one folder for your device so your reader shows just 3 clean fonts (Inkcap Serif, Inkcap Sans, Inkcap Mono) instead of cluttering your font menu.** Never mix `.cpfont` and `.ttf` files in the same SD card folder.
+
 ### Xteink (CrossPoint Firmware)
-- **Bitmap (`.cpfont`)**: Copy the `.cpfont` files from `xteink_cpfont_v4/` into the device's `fonts/` directory on the SD card, then select Inkcap in reader settings.
-- **Vector (`.ttf`)**: Copy the static TTFs from `xteink_vector_ttf/` into the `fonts/` directory if your firmware build enables vector rendering.
+- Copy **`xteink_vector_ttf/`** into `fonts/` on your SD card (3 clean fonts: **Inkcap Serif**, **Inkcap Sans**, **Inkcap Mono**). Supports every size from 8–22 pt, all 4 styles, and full kerning.
+- **Dark Mode note**: X4 Pro Dark Mode uses bitwise hardware inversion; **12pt or larger** is recommended for comfortable reading of hairline crossbars.
 
-### Kindle
+<details>
+<summary>Optional: Pre-baked bitmap packs for older / low-RAM firmware</summary>
+
+For older or memory-constrained CrossPoint firmware builds without vector TTF rendering, use `xteink_cpfont_v4/` (pre-rasterized `.cpfont` files named `InkcapSerif_12.cpfont`, `InkcapSans_14.cpfont`, etc.) in a separate folder under `fonts/`. Do not install both `xteink_vector_ttf/` and `xteink_cpfont_v4/` at the same time.
+
+</details>
+
+### Kindle (Paperwhite / Scribe / Carta 1300)
 1. Connect your Kindle over USB.
-2. Copy the static TTF files from `carta_1300_static/` (or `kaleido_3_heavy_static/` for color screens) into the `fonts/` folder at the root of the device.
-3. Eject safely and choose **Inkcap** from the **Aa > Font** menu.
+2. Copy **`carta_1300_static/`** into the `fonts/` folder at the root of the device.
+3. Eject safely and choose **Inkcap Serif**, **Inkcap Sans**, or **Inkcap Mono** from the **Aa > Font** menu.
 
-### Kobo
-1. Connect your Kobo over USB.
-2. Create a `fonts/` folder at the root of the device if it does not already exist.
-3. Copy the static TTF files from `carta_1300_static/` (or `kaleido_3_heavy_static/` for Libra/Clara Colour) into `fonts/`.
-4. Eject safely and select **Inkcap** in the **Aa** menu.
+### Color E-Ink (Kaleido 3 / Kobo Colour)
+1. Connect your reader over USB.
+2. Copy **`kaleido_3_heavy_static/`** into the `fonts/` folder at the root of the device.
+3. Eject safely and select **Inkcap Serif**, **Inkcap Sans**, or **Inkcap Mono** in the **Aa** menu.
 
-### KOReader
-- Copy either the static cuts (`carta_1300_static/`) or the variable fonts (`koreader_variable/`) into `koreader/fonts/`.
-- Open a book, go to the font selector, and pick **Inkcap**.
+### KOReader / Kobo (Variable Fonts)
+- Copy **`koreader_variable/`** into `koreader/fonts/` (or `fonts/` on Kobo).
+- Open a book, go to the font selector, and pick **Inkcap Serif VF**, **Inkcap Sans VF**, or **Inkcap Mono VF**.
 
 ## Build & Verification Pipeline
 
