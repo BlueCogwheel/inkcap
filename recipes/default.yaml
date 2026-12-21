@@ -1,0 +1,83 @@
+schema_version: "1.0.0"
+brand_name: "Inkcap"
+
+families:
+  sans:
+    display_name: "Inkcap Sans"
+    upstream_source: "atkinson-hyperlegible-next"
+    styles:
+      - Regular
+      - Bold
+      - Italic
+      - Bold Italic
+  serif:
+    display_name: "Inkcap Serif"
+    upstream_source: "literata"
+    styles:
+      - Regular
+      - Bold
+      - Italic
+      - Bold Italic
+  mono:
+    display_name: "Inkcap Mono"
+    upstream_source: "atkinson-hyperlegible-next-mono"
+    styles:
+      - Regular
+      - Bold
+      - Italic
+      - Bold Italic
+
+device_profiles:
+  xteink_vector:
+    regular_weight: 460
+    bold_weight: 660
+    line_gap_percent: 20
+    output_format: "ttf_static"
+    gasp_policy: "minimal_v1"
+    apply_svtca_y: true
+    strip_cpsp: true
+    static_only: true
+  xteink_cpfont:
+    regular_weight: 460
+    bold_weight: 660
+    line_gap_percent: 20
+    output_format: "cpfont_v4"
+    gasp_policy: "strip_all"
+    apply_svtca_y: false
+    strip_cpsp: true
+    static_only: true
+  carta_1300_static:
+    regular_weight: 425
+    bold_weight: 645
+    line_gap_percent: 20
+    output_format: "ttf_static"
+    gasp_policy: "minimal_v1"
+    apply_svtca_y: true
+    strip_cpsp: true
+    static_only: true
+  kaleido_3_heavy:
+    regular_weight: 480
+    bold_weight: 690
+    line_gap_percent: 20
+    output_format: "ttf_static"
+    gasp_policy: "minimal_v1"
+    apply_svtca_y: true
+    strip_cpsp: true
+    static_only: true
+  koreader_variable:
+    regular_weight: 440
+    bold_weight: 650
+    line_gap_percent: 35
+    output_format: "ttf_variable"
+    gasp_policy: "minimal_v1"
+    apply_svtca_y: false
+    strip_cpsp: true
+    static_only: false
+
+flags:
+  enable_svtca_y: true
+  enable_minimal_gasp: true
+  enable_legacy_kern_sync: true
+  enable_cpsp_strip: true
+  enable_ligatures: true
+  require_autofit_stem_darkening: true

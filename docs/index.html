@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkcap by BlueCogwheel — Specimen &amp; Accessibility Artifacts</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f4ef;
+      --panel: #ffffff;
+      --border: #d9d5cc;
+      --text: #1c1b18;
+      --muted: #5c5850;
+      --accent: #2457a6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --panel: #21201d;
+        --border: #3a3833;
+        --text: #f0ede6;
+        --muted: #a6a197;
+        --accent: #7da8f0;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 3rem auto;
+      padding: 0 1.25rem;
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 2rem;
+      color: var(--muted);
+    }
+    .links {
+      display: grid;
+      gap: 0.75rem;
+    }
+    a.card {
+      display: block;
+      padding: 1rem 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    a.card:hover {
+      border-color: var(--accent);
+    }
+    a.card strong {
+      display: block;
+      color: var(--accent);
+      margin-bottom: 0.15rem;
+    }
+    footer {
+      margin-top: 2rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Inkcap</h1>
+    <p class="subtitle">by BlueCogwheel &middot; E-ink-native typeface suite (SIL OFL-1.1)</p>
+    <div class="links">
+      <a class="card" href="./inkcap_full_showcase.html">
+        <strong>Full Typeface Showcase</strong>
+        Interactive specimen covering Inkcap Sans, Serif, and Mono across all device profiles.
+      </a>
+      <a class="card" href="./specimen_vector.html">
+        <strong>Vector Specimen Sheet</strong>
+        Multi-size reading and optical sharpness specimen for static vector TTF builds.
+      </a>
+      <a class="card" href="./badges/build_ci.json">
+        <strong>Live Shields.io Badge JSON Endpoints</strong>
+        Machine-readable conformance payloads served from <code>/badges/*.json</code>.
+      </a>
+      <a class="card" href="https://github.com/BlueCogwheel/inkcap">
+        <strong>GitHub Repository</strong>
+        Source code, build pipeline, releases, and SLSA build provenance verification.
+      </a>
+    </div>
+    <footer>
+      Automated conformance measurements are transparent self-attestations, not third-party certifications.
+      Licensed under <a href="https://github.com/BlueCogwheel/inkcap/blob/main/OFL.txt">SIL OFL-1.1</a>.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "extra_banned_claims": [
+    "ISO 9241-303 Certified",
+    "RNIB Certified",
+    "BDA Certified",
+    "APH Certified",
+    "Bollino LIA",
+    "Benetech GCA",
+    "Readium LCP Certified"
+  ],
+  "out_of_scope_disclaimers": [
+    "- Benetech GCA (certifies publisher e-books and workflows, not standalone font files).",
+    "- Fondazione LIA (Bollino LIA certifies finished e-books/PDFs, not standalone font files).",
+    "- Readium LCP Certified (certifies DRM apps/servers, unrelated to fonts).",
+    "- Myndex APCA (trademark authorization required; not claimed as certified)."
+  ]
+}

@@ -1,0 +1,45 @@
+name: Device Rendering Bug
+description: Report a glyph, spacing, hinting, or crash issue on an e-ink reader.
+title: "[Device] "
+labels: ["bug", "device"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: E-Reader Model
+      placeholder: "e.g., Xteink X4, Kobo Libra Colour, Kindle Paperwhite 12th Gen"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware / App Version
+      placeholder: "e.g., CrossPoint vX.Y, KOReader 2026.xx, Nickel 4.xx"
+    validations:
+      required: true
+  - type: dropdown
+    id: profile
+    attributes:
+      label: Inkcap Profile & Format
+      options:
+        - xteink_cpfont_v4 (.cpfont)
+        - xteink_vector_ttf (.ttf static)
+        - carta_1300_static (.ttf static)
+        - kaleido_3_heavy_static (.ttf static)
+        - koreader_variable (.ttf variable)
+    validations:
+      required: true
+  - type: input
+    id: settings
+    attributes:
+      label: Reading Settings
+      placeholder: "Font size, line spacing, front-light level, boldness"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Include affected characters/languages, screenshots, or close-up photos if possible.
+    validations:
+      required: true

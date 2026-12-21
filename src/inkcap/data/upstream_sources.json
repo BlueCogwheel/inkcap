@@ -1,0 +1,155 @@
+{
+  "catalog_version": "1.0.0",
+  "families": [
+    {
+      "source_group": "atkinson-hyperlegible-next",
+      "role": "primary_sans",
+      "repo_url": "https://github.com/googlefonts/atkinson-hyperlegible-next",
+      "commit_sha": "7925f50f649b3813257faf2f4c0b381011f434f1",
+      "ofl_rel_path": "OFL.txt",
+      "license_spdx": "OFL-1.1",
+      "files": [
+        {
+          "style_role": "regular",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleNext-Regular.ttf",
+          "cache_name": "AtkinsonHyperlegibleNext-Regular.ttf"
+        },
+        {
+          "style_role": "bold",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleNext-Bold.ttf",
+          "cache_name": "AtkinsonHyperlegibleNext-Bold.ttf"
+        },
+        {
+          "style_role": "italic",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleNext-Italic.ttf",
+          "cache_name": "AtkinsonHyperlegibleNext-Italic.ttf"
+        },
+        {
+          "style_role": "bold_italic",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleNext-BoldItalic.ttf",
+          "cache_name": "AtkinsonHyperlegibleNext-BoldItalic.ttf"
+        }
+      ]
+    },
+    {
+      "source_group": "literata",
+      "role": "primary_serif",
+      "repo_url": "https://github.com/googlefonts/literata",
+      "commit_sha": "0c2761b727a1b3a7cffd313c37f0f5163dfc7a63",
+      "ofl_rel_path": "OFL.txt",
+      "license_spdx": "OFL-1.1",
+      "files": [
+        {
+          "style_role": "regular",
+          "remote_path": "fonts/ttf/Literata-Regular.ttf",
+          "cache_name": "Literata-Regular.ttf"
+        },
+        {
+          "style_role": "bold",
+          "remote_path": "fonts/ttf/Literata-Bold.ttf",
+          "cache_name": "Literata-Bold.ttf"
+        },
+        {
+          "style_role": "italic",
+          "remote_path": "fonts/ttf/Literata-Italic.ttf",
+          "cache_name": "Literata-Italic.ttf"
+        },
+        {
+          "style_role": "bold_italic",
+          "remote_path": "fonts/ttf/Literata-BoldItalic.ttf",
+          "cache_name": "Literata-BoldItalic.ttf"
+        }
+      ]
+    },
+    {
+      "source_group": "atkinson-hyperlegible-next-mono",
+      "role": "primary_mono",
+      "repo_url": "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
+      "commit_sha": "154d50362016cc3e873eb21d242cd0772384c8f9",
+      "ofl_rel_path": "OFL.txt",
+      "license_spdx": "OFL-1.1",
+      "files": [
+        {
+          "style_role": "regular",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleMono-Regular.ttf",
+          "cache_name": "AtkinsonHyperlegibleMono-Regular.ttf"
+        },
+        {
+          "style_role": "bold",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleMono-Bold.ttf",
+          "cache_name": "AtkinsonHyperlegibleMono-Bold.ttf"
+        },
+        {
+          "style_role": "italic",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleMono-Italic.ttf",
+          "cache_name": "AtkinsonHyperlegibleMono-Italic.ttf"
+        },
+        {
+          "style_role": "bold_italic",
+          "remote_path": "fonts/ttf/AtkinsonHyperlegibleMono-BoldItalic.ttf",
+          "cache_name": "AtkinsonHyperlegibleMono-BoldItalic.ttf"
+        }
+      ]
+    },
+    {
+      "source_group": "noto-sans-fallback",
+      "role": "fallback_sans_ipa_cyrillic",
+      "repo_url": "https://github.com/notofonts/noto-fonts",
+      "commit_sha": "ffebf8c1ee449e544955a7e813c54f9b73848eac",
+      "ofl_rel_path": "LICENSE",
+      "license_spdx": "OFL-1.1",
+      "files": [
+        {
+          "style_role": "regular",
+          "remote_path": "hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+          "cache_name": "NotoSans-Regular.ttf"
+        },
+        {
+          "style_role": "bold",
+          "remote_path": "hinted/ttf/NotoSans/NotoSans-Bold.ttf",
+          "cache_name": "NotoSans-Bold.ttf"
+        },
+        {
+          "style_role": "italic",
+          "remote_path": "hinted/ttf/NotoSans/NotoSans-Italic.ttf",
+          "cache_name": "NotoSans-Italic.ttf"
+        },
+        {
+          "style_role": "bold_italic",
+          "remote_path": "hinted/ttf/NotoSans/NotoSans-BoldItalic.ttf",
+          "cache_name": "NotoSans-BoldItalic.ttf"
+        }
+      ]
+    },
+    {
+      "source_group": "noto-serif-fallback",
+      "role": "fallback_serif_ipa_cyrillic",
+      "repo_url": "https://github.com/notofonts/noto-fonts",
+      "commit_sha": "ffebf8c1ee449e544955a7e813c54f9b73848eac",
+      "ofl_rel_path": "LICENSE",
+      "license_spdx": "OFL-1.1",
+      "files": [
+        {
+          "style_role": "regular",
+          "remote_path": "hinted/ttf/NotoSerif/NotoSerif-Regular.ttf",
+          "cache_name": "NotoSerif-Regular.ttf"
+        },
+        {
+          "style_role": "bold",
+          "remote_path": "hinted/ttf/NotoSerif/NotoSerif-Bold.ttf",
+          "cache_name": "NotoSerif-Bold.ttf"
+        },
+        {
+          "style_role": "italic",
+          "remote_path": "hinted/ttf/NotoSerif/NotoSerif-Italic.ttf",
+          "cache_name": "NotoSerif-Italic.ttf"
+        },
+        {
+          "style_role": "bold_italic",
+          "remote_path": "hinted/ttf/NotoSerif/NotoSerif-BoldItalic.ttf",
+          "cache_name": "NotoSerif-BoldItalic.ttf"
+        }
+      ]
+    }
+  ]
+}

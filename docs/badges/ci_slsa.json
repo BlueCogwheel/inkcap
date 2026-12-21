@@ -1,0 +1,9 @@
+{
+  "attestationAction": "actions/attest@v4",
+  "color": "yellow",
+  "label": "slsa provenance",
+  "labelColor": "333333",
+  "message": "pending_ci_release",
+  "schemaVersion": 1,
+  "sourceDateEpoch": 1700000000
+}

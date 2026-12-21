@@ -1,0 +1,7 @@
+{
+  "color": "brightgreen",
+  "label": "e-ink optical sharpness",
+  "labelColor": "333333",
+  "message": "3x Laplacian 1294.4 (1.01x vs base)",
+  "schemaVersion": 1
+}

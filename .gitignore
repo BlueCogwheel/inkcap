@@ -1,0 +1,38 @@
+# Internal harness, planning, and audit directories (never publish)
+.orchestrator/
+.recon/
+.intent/
+.blueprint/
+.build/
+.contracts/
+.ugly/
+.adversarial/
+.polish/
+.security/
+.audit/
+
+# Local build outputs, release archives, and reference library
+build/
+dist/
+reference_library/
+.hyperglot-cache
+
+# Python virtual environments & caches
+.venv/
+venv/
+cache/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets, environment files, and logs
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

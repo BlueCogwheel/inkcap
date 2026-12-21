@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.cpfont binary
+*.zip binary
+*.png binary
+*.pdf binary
+*.epub binary
+*.ico binary

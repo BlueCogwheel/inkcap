@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest a new device profile, glyph coverage improvement, or tooling feature.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+      description: What are you trying to read or build that Inkcap does not yet handle well?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Share details, target devices, or relevant open typography specs.
+    validations:
+      required: false

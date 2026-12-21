@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inkcap"
+version = "0.1.0"
+description = "Open-source e-ink-native typeface build and verification pipeline"
+requires-python = ">=3.11"
+license = { text = "OFL-1.1" }
+dependencies = [
+    "PyYAML>=6.0",
+    "fonttools>=4.50",
+    "skia-pathops>=0.8",
+    "numpy>=1.26",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-PyYAML>=6.0",
+    "build>=1.2",
+]
+
+[project.scripts]
+inkcap = "inkcap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "PT", "S110"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["yaml", "fontTools", "fontTools.*", "pathops"]
+ignore_missing_imports = true
