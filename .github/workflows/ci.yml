@@ -33,5 +33,20 @@ jobs:
       - name: Type-check with mypy
         run: mypy
 
-      - name: Run contract tests
-        run: pytest -q
+      - name: Run hermetic contract & unit tests
+        # Suites below require local gitignored build/ or cache/upstream/ font binaries
+        # (run the full suite locally after fetching upstream fonts).
+        run: |
+          pytest -q \
+            --ignore=tests/contract/test_slice_2_mono_patch.py \
+            --ignore=tests/contract/test_slice_3_sans_patch.py \
+            --ignore=tests/contract/test_slice_4_qc_harness.py \
+            --ignore=tests/contract/test_slice_5_serif_patch.py \
+            --ignore=tests/contract/test_slice_7_cpfont_v4.py \
+            --ignore=tests/contract/test_slice_8_ablation_signoff.py \
+            --ignore=tests/contract/test_slice_11_badge_upgrade.py \
+            --ignore=tests/contract/test_slice_13_live_qa.py \
+            --ignore=tests/unit/test_accessibility_fixes.py \
+            --ignore=tests/unit/test_adversarial_fixes.py \
+            --ignore=tests/unit/test_hinting_bytecode_stripped.py \
+            --ignore=tests/unit/test_slice_7_remediation.py
