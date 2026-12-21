@@ -1,9 +1,10 @@
 {
   "attestationAction": "actions/attest@v4",
-  "color": "yellow",
+  "color": "brightgreen",
   "label": "slsa provenance",
   "labelColor": "333333",
-  "message": "pending_ci_release",
+  "message": "verified_ci_slsa (v1.0.0)",
+  "releaseZipSha256": "cdcbf98facfdd0e2b84175db8f3e5b130d67964df416fcdad09a7b56841c390b",
   "schemaVersion": 1,
   "sourceDateEpoch": 1700000000
 }

@@ -11,7 +11,10 @@ license = { text = "OFL-1.1" }
 dependencies = [
     "PyYAML>=6.0",
     "fonttools>=4.50",
+    "freetype-py>=2.5",
+    "glyphsets>=1.0",
     "skia-pathops>=0.8",
+    "uharfbuzz>=0.40",
     "numpy>=1.26",
     "Pillow>=10.0",
 ]
