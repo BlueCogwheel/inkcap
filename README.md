@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/hero_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="specimens/svg/hero_light.svg">
-    <img alt="Inkcap Serif: an original e-ink and low-vision reading serif" src="specimens/svg/hero_light.svg" width="100%">
+    <img alt="Inkcap Serif: a serif for e-ink reading" src="specimens/svg/hero_light.svg" width="100%">
   </picture>
 </p>
 
@@ -17,6 +17,14 @@
   <br>
   <sub>Kindle, Kobo, KOReader, Desktop &amp; Web (TTF + WOFF2) &nbsp;|&nbsp; Xteink X4 Pro only (separate <code>.cpfont</code> SD folder)</sub>
 </p>
+
+## Reading Sample
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/reading_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="specimens/svg/reading_light.svg">
+  <img alt="Inkcap Serif reading sample: The Harbor Wall, set in Inkcap Book 500" src="specimens/svg/reading_light.svg" width="100%">
+</picture>
 
 ## Weight Grades
 
@@ -36,14 +44,6 @@ Asymmetric bowls, a narrow oval zero, distinct `I`/`l`/`1`, and open `e`/`o`/`a`
   <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/distinction_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="specimens/svg/distinction_light.svg">
   <img alt="Inkcap Serif character distinction: Il1, 0O, bdpq, rn/m, cl/d, and eoa" src="specimens/svg/distinction_light.svg" width="100%">
-</picture>
-
-## Reading Specimen
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/reading_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="specimens/svg/reading_light.svg">
-  <img alt="Inkcap Serif reading specimen in English, French, Greek, and math operators" src="specimens/svg/reading_light.svg" width="100%">
 </picture>
 
 <details>
