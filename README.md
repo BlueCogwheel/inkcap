@@ -23,7 +23,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/reading_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="specimens/svg/reading_light.svg">
-  <img alt="Inkcap Serif reading sample: The Harbor Wall, set in Inkcap Book 500" src="specimens/svg/reading_light.svg" width="100%">
+  <img alt="Inkcap Serif Kindle Scribe 2nd Gen reading sample: Chapter Four, set in Inkcap Book 500" src="specimens/svg/reading_light.svg" width="100%">
 </picture>
 
 ## Weight Grades
