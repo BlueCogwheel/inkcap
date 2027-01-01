@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  Original e-ink and low-vision reading serif, designed and mastered in FontLab 9.
+  Open-source typeface by BlueCogwheel. Six static styles engineered for long reading on e-ink and low-vision displays.
 </p>
 
 <p align="center">
@@ -47,7 +47,7 @@ Asymmetric bowls, a narrow oval zero, distinct `I`/`l`/`1`, and open `e`/`o`/`a`
 </picture>
 
 <details>
-<summary>Full character set (273 visible glyphs)</summary>
+<summary>Full character set (267 drawn glyphs)</summary>
 <br>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/charset_dark.svg">
@@ -65,10 +65,10 @@ Asymmetric bowls, a narrow oval zero, distinct `I`/`l`/`1`, and open `e`/`o`/`a`
 
 ## Sources, Verification & Notes
 
-- **Sources**: All 6 editable `.ufo` packages exported directly from FontLab 9 live in [`sources/`](sources/) (`Inkcap` 400/700 and `Inkcap Book` 500, Roman and true cursive Italic).
+- **Sources**: All 6 editable `.ufo` packages live in [`sources/`](sources/) (`Inkcap` 400/700 and `Inkcap Book` 500, Roman and true cursive Italic).
 - **Automated QA**: [`.github/workflows/font-qa.yml`](.github/workflows/font-qa.yml) runs `fontspector --profile universal` separately on `Inkcap` and `InkcapBook` (0 `FAIL`, 0 `FATAL`, 0 `ERROR`; excludes 3 known FontLab 9 export-metadata checks: `case_mapping`, `no_mac_entries`, `smart_dropout`).
-- **v1.0.0 script scope**: Ships Latin with Western and Central European diacritics, 8 Greek letters (`α β λ μ π σ Δ Ω`), and 20 math operators (`∀ ∂ ∃ ∇ ∈ ∉ ∏ ∑ − √ ∞ ∩ ∪ ∫ ≈ ≠ ≤ ≥ ⊂ ⊆`), totaling 276 encoded codepoints (273 visible glyphs plus `.null`, `CR`, and soft hyphen). Cyrillic, additional Greek letters, Indian Rupee (`U+20B9`), and true small caps are deferred to future versions.
-- **No dyslexia-cure claim**: Reading research indicates specialized typefaces do not cure dyslexia, which is primarily phonological. Inkcap Serif aims to lower visual ambiguity, mirroring, and eye strain during long reading sessions.
+- **v1.0.0 script scope**: Ships Latin with Western and Central European diacritics, 8 Greek letters (`α β λ μ π σ Δ Ω`), and 20 math operators (`∀ ∂ ∃ ∇ ∈ ∉ ∏ ∑ − √ ∞ ∩ ∪ ∫ ≈ ≠ ≤ ≥ ⊂ ⊆`), totaling 276 encoded codepoints (267 drawn glyphs plus 9 space and control entries). Cyrillic, additional Greek letters, Indian Rupee (`U+20B9`), and true small caps are deferred to future versions.
+- **Reading comfort**: Built for clear letter distinction, open counters, and reduced visual ambiguity during long reading sessions on e-ink and low-vision displays.
 - **License & changelog**: Licensed under the [SIL Open Font License, Version 1.1](OFL.txt) (Reserved Font Name: `Inkcap`, Copyright 2027 BlueCogwheel). See [`FONTLOG.txt`](FONTLOG.txt) and [`CHANGELOG.md`](CHANGELOG.md) for release notes.
 
-<sub>Designed and mastered in FontLab 9 by BlueCogwheel. AI development tools were used as helper utilities during prototyping and automated QA scripts.</sub>
+<sub>Built by BlueCogwheel. Editable sources live in <code>sources/</code>; automated QA runs via <code>.github/workflows/font-qa.yml</code>.</sub>
