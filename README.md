@@ -25,7 +25,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/weights_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="specimens/svg/weights_light.svg">
-  <img alt="Inkcap Serif weight grades: Regular 400, Book 500, Italic 400, and Bold 700" src="specimens/svg/weights_light.svg" width="100%">
+  <img alt="Inkcap Serif weight grades: Regular 400, Italic 400, Book 500, Book Italic 500, Bold 700, and Bold Italic 700" src="specimens/svg/weights_light.svg" width="100%">
 </picture>
 
 ## Character Distinction
@@ -52,7 +52,7 @@ Asymmetric bowls, a narrow oval zero, distinct `I`/`l`/`1`, and open `e`/`o`/`a`
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/charset_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="specimens/svg/charset_light.svg">
-  <img alt="Inkcap Serif full character set: 273 visible glyphs in Regular and Italic" src="specimens/svg/charset_light.svg" width="100%">
+  <img alt="Inkcap Serif full character set: 267 drawn glyphs in Regular and Italic" src="specimens/svg/charset_light.svg" width="100%">
 </picture>
 </details>
 
