@@ -22,7 +22,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
-          version: "v1.9.3"
+          version: "1.9.3"
 
       - name: Check Inkcap (400 / 700 family)
         run: fontspector --profile universal --exclude-checkid case_mapping --exclude-checkid no_mac_entries --exclude-checkid smart_dropout fonts/ttf/Inkcap-*.ttf
