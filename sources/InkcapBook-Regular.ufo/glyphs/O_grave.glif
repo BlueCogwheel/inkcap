@@ -3,8 +3,42 @@
   <advance width="1472"/>
   <unicode hex="00D2"/>
   <outline>
-    <component base="uni004F"/>
-    <component base="gravecomb.case" xOffset="243.25" yOffset="490"/>
+    <contour>
+      <point x="740.085" y="1412" type="curve" smooth="yes"/>
+      <point x="1155.14" y="1412"/>
+      <point x="1425.64" y="1100.6"/>
+      <point x="1425.64" y="707.998" type="curve" smooth="yes"/>
+      <point x="1425.64" y="342.998"/>
+      <point x="1186.12" y="-25.0013"/>
+      <point x="746.293" y="-25.0013" type="curve" smooth="yes"/>
+      <point x="337.434" y="-25.0013"/>
+      <point x="46.2814" y="257"/>
+      <point x="46.2814" y="661.002" type="curve" smooth="yes"/>
+      <point x="46.2814" y="1033.33"/>
+      <point x="306.448" y="1412"/>
+    </contour>
+    <contour>
+      <point x="750.626" y="1242.62" type="curve" smooth="yes"/>
+      <point x="447.826" y="1242.62"/>
+      <point x="295.943" y="971.074"/>
+      <point x="295.943" y="691.969" type="curve" smooth="yes"/>
+      <point x="295.943" y="416.16"/>
+      <point x="442.05" y="141.328"/>
+      <point x="742.926" y="141.328" type="curve" smooth="yes"/>
+      <point x="1038.04" y="141.328"/>
+      <point x="1187.03" y="422.013"/>
+      <point x="1187.03" y="699.773" type="curve" smooth="yes"/>
+      <point x="1187.03" y="976.839"/>
+      <point x="1040.93" y="1242.62"/>
+    </contour>
+    <contour>
+      <point x="1083.71" y="1561.22" type="line"/>
+      <point x="970.708" y="1505" type="line"/>
+      <point x="533.153" y="1693.6" type="line"/>
+      <point x="581.308" y="1755.11"/>
+      <point x="645.093" y="1776.5"/>
+      <point x="779.426" y="1780.73" type="curve"/>
+    </contour>
   </outline>
   <lib>
   <dict>

@@ -19,37 +19,37 @@
       <point x="374.142" y="1330.82"/>
     </contour>
     <contour>
-      <point x="753.603" y="991.421" type="line" smooth="yes"/>
-      <point x="868.368" y="991.421"/>
-      <point x="1026.87" y="941.936"/>
-      <point x="1026.87" y="801.715" type="curve" smooth="yes"/>
-      <point x="1026.87" y="710.99"/>
-      <point x="949.01" y="622.725"/>
-      <point x="860.061" y="586.649" type="curve"/>
-      <point x="924.489" y="492.474"/>
-      <point x="983.438" y="373.081"/>
-      <point x="1086.82" y="318.477" type="curve"/>
-      <point x="1086.82" y="278.167" type="line"/>
-      <point x="911.754" y="278.167" type="line"/>
-      <point x="732.75" y="563.721" type="line"/>
-      <point x="645.451" y="563.721" type="line"/>
-      <point x="645.451" y="484.497" type="line" smooth="yes"/>
-      <point x="645.452" y="409.905"/>
-      <point x="637.091" y="351.841"/>
-      <point x="709.653" y="316.264" type="curve"/>
-      <point x="709.653" y="278.226" type="line"/>
-      <point x="454.966" y="278.226" type="line"/>
-      <point x="454.966" y="316.475" type="line"/>
-      <point x="516.408" y="349.458"/>
-      <point x="516.407" y="390.831"/>
-      <point x="519.176" y="457.025" type="curve"/>
-      <point x="519.178" y="517.705"/>
-      <point x="533.169" y="619.786"/>
-      <point x="533.169" y="716.324" type="curve" smooth="yes"/>
-      <point x="533.169" y="821.137"/>
-      <point x="516.352" y="917.631"/>
-      <point x="454.644" y="950.564" type="curve"/>
-      <point x="454.644" y="991.421" type="line"/>
+      <point x="735.223" y="935.946" type="line" smooth="yes"/>
+      <point x="831.626" y="935.946"/>
+      <point x="964.764" y="894.379"/>
+      <point x="964.764" y="776.593" type="curve" smooth="yes"/>
+      <point x="964.764" y="700.384"/>
+      <point x="899.365" y="626.242"/>
+      <point x="824.648" y="595.938" type="curve"/>
+      <point x="878.767" y="516.83"/>
+      <point x="928.285" y="416.54"/>
+      <point x="1015.12" y="370.672" type="curve"/>
+      <point x="1015.12" y="336.813" type="line"/>
+      <point x="868.07" y="336.813" type="line"/>
+      <point x="717.707" y="576.678" type="line"/>
+      <point x="644.376" y="576.678" type="line"/>
+      <point x="644.376" y="510.129" type="line" smooth="yes"/>
+      <point x="644.377" y="447.472"/>
+      <point x="637.354" y="398.699"/>
+      <point x="698.306" y="368.814" type="curve"/>
+      <point x="698.306" y="336.862" type="line"/>
+      <point x="484.369" y="336.862" type="line"/>
+      <point x="484.369" y="368.991" type="line"/>
+      <point x="535.98" y="396.697"/>
+      <point x="535.979" y="431.45"/>
+      <point x="538.305" y="487.053" type="curve"/>
+      <point x="538.306" y="538.024"/>
+      <point x="550.059" y="623.772"/>
+      <point x="550.059" y="704.864" type="curve" smooth="yes"/>
+      <point x="550.059" y="792.907"/>
+      <point x="535.932" y="873.962"/>
+      <point x="484.098" y="901.626" type="curve"/>
+      <point x="484.098" y="935.946" type="line"/>
     </contour>
     <contour>
       <point x="175.041" y="647.593" type="curve" smooth="yes"/>
@@ -67,14 +67,14 @@
       <point x="175.041" y="1000.81"/>
     </contour>
     <contour>
-      <point x="645.471" y="911.755" type="line"/>
-      <point x="645.471" y="637.811" type="line"/>
-      <point x="750.619" y="637.812"/>
-      <point x="911.434" y="634.859"/>
-      <point x="911.434" y="774.769" type="curve" smooth="yes"/>
-      <point x="911.434" y="873.018"/>
-      <point x="825.401" y="911.755"/>
-      <point x="736.381" y="911.755" type="curve" smooth="yes"/>
+      <point x="644.392" y="869.027" type="line"/>
+      <point x="644.392" y="638.914" type="line"/>
+      <point x="732.717" y="638.914"/>
+      <point x="867.802" y="636.434"/>
+      <point x="867.802" y="753.959" type="curve" smooth="yes"/>
+      <point x="867.802" y="836.487"/>
+      <point x="795.533" y="869.026"/>
+      <point x="720.757" y="869.027" type="curve" smooth="yes"/>
     </contour>
   </outline>
   <lib>
