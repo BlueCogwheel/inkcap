@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="specimens/svg/hero_dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="specimens/svg/hero_light.svg">
-    <img alt="Inkcap Serif: a serif for e-ink reading" src="specimens/svg/hero_light.svg" width="100%">
+    <img alt="Inkcap Serif: six static styles for e-ink and accessible low-vision reading" src="specimens/svg/hero_light.svg" width="100%">
   </picture>
 </p>
 
