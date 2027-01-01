@@ -19,6 +19,8 @@ jobs:
 
       - name: Install Fontspector
         uses: fonttools/setup-fontspector@main
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           version: "v1.9.3"
 
