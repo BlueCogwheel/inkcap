@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name=".notdef" format="2">
+  <advance width="1000"/>
+  <outline>
+    <contour>
+      <point x="100" y="0" type="line"/>
+      <point x="900" y="0" type="line"/>
+      <point x="900" y="1400" type="line"/>
+      <point x="100" y="1400" type="line"/>
+    </contour>
+    <contour>
+      <point x="220" y="120" type="line"/>
+      <point x="220" y="1280" type="line"/>
+      <point x="780" y="1280" type="line"/>
+      <point x="780" y="120" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

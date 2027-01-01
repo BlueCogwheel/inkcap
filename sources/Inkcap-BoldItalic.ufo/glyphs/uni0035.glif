@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0035" format="2">
+  <advance width="998"/>
+  <unicode hex="0035"/>
+  <outline>
+    <contour>
+      <point x="1043.99" y="1400" type="line"/>
+      <point x="1021.82" y="1171.4" type="line"/>
+      <point x="478.912" y="1171.4" type="line"/>
+      <point x="392.989" y="851.396" type="line"/>
+      <point x="445.287" y="861.872"/>
+      <point x="502.713" y="867.838"/>
+      <point x="569.767" y="867.838" type="curve" smooth="yes"/>
+      <point x="810.131" y="867.838"/>
+      <point x="1011.3" y="721.842"/>
+      <point x="972.795" y="435.503" type="curve" smooth="yes"/>
+      <point x="930.511" y="121.136"/>
+      <point x="631.526" y="-27.6615"/>
+      <point x="340.42" y="-27.6615" type="curve" smooth="yes"/>
+      <point x="203.971" y="-27.6615"/>
+      <point x="79.6308" y="-3.21999"/>
+      <point x="-0.879763" y="47.9192" type="curve"/>
+      <point x="25.6507" y="309.336" type="line"/>
+      <point x="90.424" y="309.336" type="line"/>
+      <point x="160.178" y="205.392"/>
+      <point x="272.326" y="150.666"/>
+      <point x="373.442" y="150.666" type="curve" smooth="yes"/>
+      <point x="512.446" y="150.666"/>
+      <point x="654.546" y="242.56"/>
+      <point x="680.596" y="423.841" type="curve" smooth="yes"/>
+      <point x="707.401" y="610.213"/>
+      <point x="584.668" y="681.672"/>
+      <point x="436.582" y="681.672" type="curve" smooth="yes"/>
+      <point x="358.776" y="681.672"/>
+      <point x="262.972" y="662.464"/>
+      <point x="170.089" y="631.256" type="curve"/>
+      <point x="108.835" y="686.698" type="line"/>
+      <point x="293.894" y="1357.14" type="line"/>
+      <point x="744.466" y="1357.14" type="line" smooth="yes"/>
+      <point x="830.83" y="1357.06"/>
+      <point x="910.921" y="1352.38"/>
+      <point x="985.11" y="1400" type="curve"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Icircumflex" format="2">
+  <advance width="927"/>
+  <unicode hex="00CE"/>
+  <outline>
+    <component base="uni0049"/>
+    <component base="uni0302.case" xOffset="-2.89001" yOffset="439"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0049</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0049</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni0049+uni0302.case@uni0049:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uring" format="2">
+  <advance width="1058"/>
+  <unicode hex="016F"/>
+  <outline>
+    <component base="uni0075"/>
+    <component base="uni030A" xOffset="-47.85" yOffset="82"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0075</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0075</string>
+  </dict>
+  </lib>
+</glyph>

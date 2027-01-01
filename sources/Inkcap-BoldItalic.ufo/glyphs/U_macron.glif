@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Umacron" format="2">
+  <advance width="1407"/>
+  <unicode hex="016A"/>
+  <outline>
+    <component base="uni0055"/>
+    <component base="uni0304" xOffset="600.31" yOffset="324"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0055</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0055</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni0055+uni0304@uni0055:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

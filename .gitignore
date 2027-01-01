@@ -1,0 +1,21 @@
+# Local Python and tooling environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.hyperglot-cache/
+node_modules/
+
+# Native font editor backups and local build outputs
+*.vfc
+*.vfc.bak
+*.flf
+cpfont_stage/
+review_pngs/
+dist/
+reports/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

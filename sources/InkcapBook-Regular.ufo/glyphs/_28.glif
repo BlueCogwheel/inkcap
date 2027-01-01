@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="_28" format="2">
+  <advance width="1316"/>
+  <unicode hex="0394"/>
+  <outline>
+    <contour>
+      <point x="1291" y="0" type="curve"/>
+      <point x="33.1532" y="0" type="line"/>
+      <point x="33.1532" y="80.0932" type="line"/>
+      <point x="577.265" y="1390.73" type="line"/>
+      <point x="758.414" y="1390.73" type="line"/>
+      <point x="881.818" y="1072.43"/>
+      <point x="1011.32" y="751.517"/>
+      <point x="1145.38" y="437.479" type="curve" smooth="yes"/>
+      <point x="1203.58" y="301.064"/>
+      <point x="1290.99" y="155.345"/>
+    </contour>
+    <contour>
+      <point x="271.348" y="193.621" type="line"/>
+      <point x="955.467" y="193.621" type="line"/>
+      <point x="620.01" y="1057.46" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

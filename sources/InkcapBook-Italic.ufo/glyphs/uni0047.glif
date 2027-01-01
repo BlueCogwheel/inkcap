@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0047" format="2">
+  <advance width="1328"/>
+  <unicode hex="0047"/>
+  <outline>
+    <contour>
+      <point x="57.9481" y="675.061" type="curve" smooth="yes"/>
+      <point x="108.009" y="1090.89"/>
+      <point x="450.294" y="1412"/>
+      <point x="889.919" y="1412" type="curve" smooth="yes"/>
+      <point x="1029.67" y="1412"/>
+      <point x="1170.26" y="1382.55"/>
+      <point x="1290.4" y="1318.19" type="curve"/>
+      <point x="1242.5" y="1018.96" type="line"/>
+      <point x="1170.45" y="1018.96" type="line"/>
+      <point x="1116.59" y="1174.55"/>
+      <point x="994.577" y="1255.06"/>
+      <point x="832.524" y="1255.06" type="curve" smooth="yes"/>
+      <point x="527.356" y="1255.06"/>
+      <point x="341.45" y="965.169"/>
+      <point x="306.086" y="697.118" type="curve" smooth="yes"/>
+      <point x="270.253" y="428.017"/>
+      <point x="382.991" y="156.231"/>
+      <point x="678.236" y="156.231" type="curve" smooth="yes"/>
+      <point x="755.25" y="156.231"/>
+      <point x="835.873" y="170.399"/>
+      <point x="914.91" y="198.775" type="curve"/>
+      <point x="922.523" y="250.144"/>
+      <point x="936.4" y="306.894"/>
+      <point x="944.017" y="358.263" type="curve" smooth="yes"/>
+      <point x="959.952" y="466.398"/>
+      <point x="954.379" y="563.129"/>
+      <point x="842.073" y="594.822" type="curve"/>
+      <point x="850.774" y="666.864" type="line"/>
+      <point x="1280.24" y="666.864" type="line"/>
+      <point x="1273.54" y="618.751" type="line"/>
+      <point x="1186.79" y="552.362"/>
+      <point x="1182.16" y="467.465"/>
+      <point x="1167.68" y="368.272" type="curve" smooth="yes"/>
+      <point x="1128.7" y="100.976" type="line"/>
+      <point x="958.736" y="33.5061"/>
+      <point x="778.58" y="-15"/>
+      <point x="626.879" y="-15" type="curve" smooth="yes"/>
+      <point x="220.76" y="-15"/>
+      <point x="8.65439" y="276.649"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

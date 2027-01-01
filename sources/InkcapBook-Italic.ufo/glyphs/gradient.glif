@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="gradient" format="2">
+  <advance width="1305"/>
+  <unicode hex="2207"/>
+  <outline>
+    <contour>
+      <point x="1237.59" y="1400" type="line"/>
+      <point x="1256.08" y="1369.26" type="line"/>
+      <point x="606.549" y="22.8739" type="line"/>
+      <point x="419.645" y="0.00633049" type="line"/>
+      <point x="48.8461" y="1400" type="line"/>
+    </contour>
+    <contour>
+      <point x="318.709" y="1245.84" type="line"/>
+      <point x="564.121" y="279.866" type="line"/>
+      <point x="1020.5" y="1245.84" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

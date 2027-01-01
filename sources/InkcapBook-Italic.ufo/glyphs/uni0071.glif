@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0071" format="2">
+  <advance width="1053"/>
+  <unicode hex="0071"/>
+  <outline>
+    <contour>
+      <point x="26.3732" y="343.081" type="curve" smooth="yes"/>
+      <point x="26.3716" y="661.258"/>
+      <point x="246.942" y="1045.83"/>
+      <point x="597.647" y="1045.83" type="curve" smooth="yes"/>
+      <point x="702.327" y="1045.83"/>
+      <point x="750.986" y="1028.99"/>
+      <point x="837.757" y="976.044" type="curve"/>
+      <point x="944.931" y="1043.44" type="line"/>
+      <point x="1019.79" y="1020.82" type="line"/>
+      <point x="777.486" y="-410.085" type="line"/>
+      <point x="533.546" y="-448.22" type="line"/>
+      <point x="579.373" y="-209.142"/>
+      <point x="602.991" y="35.4503"/>
+      <point x="684.773" y="263.656" type="curve"/>
+      <point x="669.61" y="267.882" type="line"/>
+      <point x="608.063" y="141.404"/>
+      <point x="501.639" y="-2.77041"/>
+      <point x="315.094" y="-2.77041" type="curve" smooth="yes"/>
+      <point x="110.614" y="-2.77041"/>
+      <point x="26.3728" y="177.076"/>
+    </contour>
+    <contour>
+      <point x="273.335" y="384.268" type="curve" smooth="yes"/>
+      <point x="273.33" y="299.252"/>
+      <point x="289.988" y="177.04"/>
+      <point x="385.181" y="177.04" type="curve" smooth="yes"/>
+      <point x="456.547" y="177.04"/>
+      <point x="527" y="249.642"/>
+      <point x="570.328" y="311.482" type="curve" smooth="yes"/>
+      <point x="681.619" y="470.07"/>
+      <point x="727.961" y="643.958"/>
+      <point x="758.078" y="831.027" type="curve"/>
+      <point x="714.27" y="870.013"/>
+      <point x="664.792" y="894.378"/>
+      <point x="601.537" y="894.374" type="curve" smooth="yes"/>
+      <point x="593.254" y="894.374" type="line" smooth="yes"/>
+      <point x="361.801" y="894.373"/>
+      <point x="273.338" y="570.245"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

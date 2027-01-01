@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Ohungarumlaut" format="2">
+  <advance width="1472"/>
+  <unicode hex="0150"/>
+  <outline>
+    <component base="uni004F"/>
+    <component base="uni030B.case" xOffset="754.38" yOffset="458"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni004F</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni004F</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni004F+uni030B.case@uni004F:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

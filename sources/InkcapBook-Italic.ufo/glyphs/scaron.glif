@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="scaron" format="2">
+  <advance width="817"/>
+  <unicode hex="0161"/>
+  <outline>
+    <component base="uni0073"/>
+    <component base="uni030C" xOffset="-255.81" yOffset="101"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0073</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0073</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni0073+uni030C@uni0073:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

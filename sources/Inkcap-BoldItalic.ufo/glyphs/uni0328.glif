@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0328" format="2">
+  <unicode hex="0328"/>
+  <anchor x="498" y="0" name="_ogonek"/>
+  <outline>
+    <contour>
+      <point x="674.042" y="0" type="line"/>
+      <point x="600.323" y="-52.8348"/>
+      <point x="504.999" y="-130.527"/>
+      <point x="504.999" y="-225.333" type="curve" smooth="yes"/>
+      <point x="504.999" y="-282.011"/>
+      <point x="535.6" y="-292.837"/>
+      <point x="586.151" y="-288.837" type="curve" smooth="yes"/>
+      <point x="637.116" y="-278.837"/>
+      <point x="701.84" y="-247.908"/>
+      <point x="742.304" y="-218.994" type="curve"/>
+      <point x="765.077" y="-329.704" type="line"/>
+      <point x="691.878" y="-382.765"/>
+      <point x="564.377" y="-429"/>
+      <point x="445.978" y="-431" type="curve" smooth="yes"/>
+      <point x="348.062" y="-437"/>
+      <point x="267.239" y="-402.77"/>
+      <point x="267.239" y="-286.388" type="curve" smooth="yes"/>
+      <point x="267.239" y="-154.556"/>
+      <point x="380.442" y="-56.4202"/>
+      <point x="485.268" y="0" type="curve"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

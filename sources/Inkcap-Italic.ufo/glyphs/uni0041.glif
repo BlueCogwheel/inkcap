@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0041" format="2">
+  <advance width="1366"/>
+  <unicode hex="0041"/>
+  <anchor x="1073" y="21" name="ogonek"/>
+  <anchor x="883.1" y="1484" name="top"/>
+  <outline>
+    <contour>
+      <point x="982.234" y="1392" type="line"/>
+      <point x="1044.44" y="1079.06"/>
+      <point x="1121.5" y="772.115"/>
+      <point x="1183.97" y="459.173" type="curve" smooth="yes"/>
+      <point x="1214.93" y="315.2"/>
+      <point x="1226.02" y="127.238"/>
+      <point x="1354.58" y="47.2391" type="curve"/>
+      <point x="1346.58" y="-8" type="line"/>
+      <point x="925.314" y="-8" type="line"/>
+      <point x="934.284" y="47.1263" type="line"/>
+      <point x="991.467" y="72.0889"/>
+      <point x="1015.89" y="110.994"/>
+      <point x="1022.82" y="157.868" type="curve" smooth="yes"/>
+      <point x="1034.72" y="240.644"/>
+      <point x="991.511" y="345.255"/>
+      <point x="978.326" y="417.018" type="curve"/>
+      <point x="484.126" y="417.018" type="line"/>
+      <point x="448.859" y="348.2"/>
+      <point x="373.25" y="240.503"/>
+      <point x="361.161" y="157.698" type="curve" smooth="yes"/>
+      <point x="354.117" y="110.808"/>
+      <point x="366.724" y="71.908"/>
+      <point x="417.306" y="46.993" type="curve"/>
+      <point x="408.316" y="-11" type="line"/>
+      <point x="39.3615" y="-11" type="line"/>
+      <point x="48.3613" y="50.4555" type="line"/>
+      <point x="200.084" y="122.578"/>
+      <point x="241.171" y="285.435"/>
+      <point x="321.134" y="418.383" type="curve" smooth="yes"/>
+      <point x="510.049" y="730.259"/>
+      <point x="662.628" y="1071.13"/>
+      <point x="824.579" y="1392" type="curve"/>
+    </contour>
+    <contour>
+      <point x="838.811" y="1126.2" type="line"/>
+      <point x="553.6" y="554.017" type="line"/>
+      <point x="952.603" y="554.017" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

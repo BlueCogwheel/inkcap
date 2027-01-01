@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="eogonek" format="2">
+  <advance width="904"/>
+  <unicode hex="0119"/>
+  <anchor x="559.9" y="1144" name="top"/>
+  <outline>
+    <component base="uni0065"/>
+    <component base="uni0328" xOffset="-15" yOffset="48"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0065</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0065</string>
+  </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Zdotaccent" format="2">
+  <advance width="1344"/>
+  <unicode hex="017B"/>
+  <outline>
+    <component base="uni005A"/>
+    <component base="uni0307" xOffset="669.89" yOffset="334"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni005A</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni005A</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni005A+uni0307@uni005A:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

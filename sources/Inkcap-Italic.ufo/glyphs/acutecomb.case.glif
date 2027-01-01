@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="acutecomb.case" format="2">
+  <anchor x="506.63" y="1025" name="_top"/>
+  <outline>
+    <contour>
+      <point x="556.069" y="1311.5" type="curve"/>
+      <point x="238.176" y="1075.68" type="line"/>
+      <point x="323.522" y="1040" type="line"/>
+      <point x="775.087" y="1248.71" type="line"/>
+      <point x="740.773" y="1299.77"/>
+      <point x="657.074" y="1311.5"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

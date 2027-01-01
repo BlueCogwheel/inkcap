@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="oacute" format="2">
+  <advance width="943"/>
+  <unicode hex="00F3"/>
+  <outline>
+    <component base="uni006F"/>
+    <component base="uni0301" xOffset="29.23" yOffset="104"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni006F</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni006F</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni006F+uni0301@uni006F:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

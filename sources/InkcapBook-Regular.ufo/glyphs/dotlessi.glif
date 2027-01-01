@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="dotlessi" format="2">
+  <advance width="473"/>
+  <unicode hex="0131"/>
+  <anchor x="234.48" y="1150" name="top"/>
+  <outline>
+    <contour>
+      <point x="323.224" y="1040" type="line"/>
+      <point x="348.159" y="1036.87" type="line"/>
+      <point x="348.159" y="713.022" type="line" smooth="yes"/>
+      <point x="348.156" y="608.197"/>
+      <point x="345.141" y="491.258"/>
+      <point x="345.135" y="373.075" type="curve" smooth="yes"/>
+      <point x="345.135" y="275.822" type="line"/>
+      <point x="348.088" y="181.343"/>
+      <point x="345.179" y="92.8716"/>
+      <point x="432.621" y="43.1724" type="curve"/>
+      <point x="432.621" y="0" type="line"/>
+      <point x="35.7157" y="0" type="line"/>
+      <point x="35.7157" y="43.1097" type="line"/>
+      <point x="119.407" y="87.0013"/>
+      <point x="127.25" y="170.334"/>
+      <point x="127.239" y="259.709" type="curve" smooth="yes"/>
+      <point x="127.239" y="686.68" type="line" smooth="yes"/>
+      <point x="127.239" y="791.692"/>
+      <point x="130.224" y="880.193"/>
+      <point x="33.9634" y="934.977" type="curve"/>
+      <point x="33.9634" y="976.147" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="_15" format="2">
+  <advance width="1174"/>
+  <unicode hex="2229"/>
+  <outline>
+    <contour>
+      <point x="301.239" y="-73.1199" type="curve"/>
+      <point x="37.7061" y="-73.1199" type="line"/>
+      <point x="37.7061" y="464.166" type="line" smooth="yes"/>
+      <point x="37.7167" y="737.047"/>
+      <point x="102.831" y="1047.03"/>
+      <point x="414.592" y="1096.56" type="curve" smooth="yes"/>
+      <point x="471.352" y="1105.57"/>
+      <point x="529.076" y="1113.25"/>
+      <point x="586.672" y="1113.25" type="curve" smooth="yes"/>
+      <point x="1051.11" y="1113.25"/>
+      <point x="1136.18" y="786.385"/>
+      <point x="1136.17" y="399.291" type="curve" smooth="yes"/>
+      <point x="1136.17" y="-73.2499" type="line"/>
+      <point x="871.636" y="-73.2499" type="line"/>
+      <point x="871.465" y="-40.7102"/>
+      <point x="871.395" y="-7.43443"/>
+      <point x="871.395" y="25.8545" type="curve" smooth="yes"/>
+      <point x="871.395" y="61.4614"/>
+      <point x="871.475" y="97.0898"/>
+      <point x="871.605" y="131.825" type="curve" smooth="yes"/>
+      <point x="871.876" y="205.804"/>
+      <point x="877.729" y="298.415"/>
+      <point x="877.729" y="394.063" type="curve" smooth="yes"/>
+      <point x="877.729" y="649.975"/>
+      <point x="842.61" y="927.579"/>
+      <point x="588.775" y="927.579" type="curve" smooth="yes"/>
+      <point x="330.275" y="927.579"/>
+      <point x="295.501" y="655.86"/>
+      <point x="295.501" y="400.992" type="curve" smooth="yes"/>
+      <point x="295.501" y="306.949"/>
+      <point x="301.194" y="215.199"/>
+      <point x="301.194" y="140.225" type="curve" smooth="yes"/>
+      <point x="301.194" y="96.6925"/>
+      <point x="301.15" y="51.9145"/>
+      <point x="301.15" y="7.43647" type="curve" smooth="yes"/>
+      <point x="301.15" y="-19.6203"/>
+      <point x="301.171" y="-46.5994"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

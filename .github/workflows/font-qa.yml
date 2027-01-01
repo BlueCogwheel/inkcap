@@ -1,0 +1,29 @@
+name: Font QA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  fontspector:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Fontspector
+        uses: fonttools/setup-fontspector@main
+        with:
+          version: "v1.9.3"
+
+      - name: Check Inkcap (400 / 700 family)
+        run: fontspector --profile universal --exclude-checkid case_mapping --exclude-checkid no_mac_entries --exclude-checkid smart_dropout fonts/ttf/Inkcap-*.ttf
+
+      - name: Check InkcapBook (500 companion family)
+        run: fontspector --profile universal --exclude-checkid case_mapping --exclude-checkid no_mac_entries --exclude-checkid smart_dropout fonts/ttf/InkcapBook-*.ttf

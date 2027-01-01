@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="tildecomb.case" format="2">
+  <anchor x="654.13" y="1108" name="_top"/>
+  <outline>
+    <contour>
+      <point x="508.588" y="1391" type="curve" smooth="yes"/>
+      <point x="365.209" y="1391"/>
+      <point x="296.33" y="1262.11"/>
+      <point x="269.771" y="1153.26" type="curve"/>
+      <point x="411.882" y="1133" type="line"/>
+      <point x="422.515" y="1175.08"/>
+      <point x="437.623" y="1223.46"/>
+      <point x="503.542" y="1223.46" type="curve" smooth="yes"/>
+      <point x="582.26" y="1223.46"/>
+      <point x="686.603" y="1148.49"/>
+      <point x="749.732" y="1137.91" type="curve"/>
+      <point x="770.004" y="1133.48"/>
+      <point x="791.969" y="1133.48"/>
+      <point x="808.166" y="1133.48" type="curve" smooth="yes"/>
+      <point x="962.61" y="1133.48"/>
+      <point x="1029.34" y="1241.45"/>
+      <point x="1036.39" y="1362.46" type="curve"/>
+      <point x="915.526" y="1391" type="line"/>
+      <point x="904.306" y="1330.15"/>
+      <point x="867.593" y="1308.02"/>
+      <point x="821.263" y="1308.02" type="curve" smooth="yes"/>
+      <point x="725.365" y="1308.02"/>
+      <point x="610.829" y="1391"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

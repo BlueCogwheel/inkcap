@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="greaterequal" format="2">
+  <advance width="985"/>
+  <unicode hex="2265"/>
+  <outline>
+    <contour>
+      <point x="916.054" y="714.231" type="line"/>
+      <point x="894.363" y="580.887" type="line"/>
+      <point x="126.768" y="248.807" type="line"/>
+      <point x="118.585" y="302.151"/>
+      <point x="112.427" y="357.635"/>
+      <point x="112.421" y="413.004" type="curve"/>
+      <point x="703.785" y="650.922" type="line"/>
+      <point x="180.616" y="885.066" type="line"/>
+      <point x="194.654" y="939.297"/>
+      <point x="214.194" y="991.328"/>
+      <point x="241.417" y="1039" type="curve"/>
+    </contour>
+    <contour>
+      <point x="824.493" y="169.509" type="line"/>
+      <point x="820.446" y="111.148"/>
+      <point x="807.393" y="59.0227"/>
+      <point x="789.335" y="6.78573" type="curve"/>
+      <point x="461.035" y="6.78573" type="line"/>
+      <point x="68.6757" y="0.995354" type="line"/>
+      <point x="68.6762" y="59.3065"/>
+      <point x="82.7213" y="113.615"/>
+      <point x="101.775" y="168.013" type="curve"/>
+      <point x="450.121" y="161.772" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

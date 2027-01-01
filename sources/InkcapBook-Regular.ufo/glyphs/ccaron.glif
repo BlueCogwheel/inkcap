@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="ccaron" format="2">
+  <advance width="893"/>
+  <unicode hex="010D"/>
+  <anchor x="474" y="10" name="cedilla"/>
+  <outline>
+    <component base="uni0063"/>
+    <component base="uni030C" xOffset="-153.43" yOffset="97"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0063</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0063</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni0063+uni030C@uni0063:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

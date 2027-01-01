@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0044" format="2">
+  <advance width="1398"/>
+  <unicode hex="0044"/>
+  <anchor x="601.99" y="1485" name="top"/>
+  <outline>
+    <contour>
+      <point x="595.646" y="1400" type="line" smooth="yes"/>
+      <point x="1010.74" y="1400"/>
+      <point x="1360.74" y="1139.6"/>
+      <point x="1360.74" y="705.525" type="curve" smooth="yes"/>
+      <point x="1360.74" y="273.437"/>
+      <point x="1027.58" y="-0.00450923"/>
+      <point x="598.502" y="-0.00150923" type="curve" smooth="yes"/>
+      <point x="70.1845" y="-0.00150923" type="line"/>
+      <point x="70.1845" y="50.9453" type="line"/>
+      <point x="141.644" y="92.4331"/>
+      <point x="154.599" y="191.148"/>
+      <point x="154.599" y="288.503" type="curve" smooth="yes"/>
+      <point x="154.599" y="337.488"/>
+      <point x="147.734" y="389.792"/>
+      <point x="147.731" y="434.192" type="curve" smooth="yes"/>
+      <point x="147.731" y="1063.07" type="line" smooth="yes"/>
+      <point x="147.756" y="1181.73"/>
+      <point x="152.892" y="1295.71"/>
+      <point x="57.5597" y="1352.26" type="curve"/>
+      <point x="57.5597" y="1400" type="line"/>
+    </contour>
+    <contour>
+      <point x="566.855" y="1223.27" type="curve" smooth="yes"/>
+      <point x="437.629" y="1214.72" type="line"/>
+      <point x="437.629" y="195.478" type="line"/>
+      <point x="487.492" y="184.752"/>
+      <point x="539.928" y="179.022"/>
+      <point x="587.667" y="179.022" type="curve" smooth="yes"/>
+      <point x="852.18" y="179.022"/>
+      <point x="1054.75" y="356.258"/>
+      <point x="1054.75" y="687.28" type="curve" smooth="yes"/>
+      <point x="1054.75" y="994.006"/>
+      <point x="866.517" y="1245.72"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Ccedilla" format="2">
+  <advance width="1291"/>
+  <unicode hex="00C7"/>
+  <anchor x="729" y="1475" name="top"/>
+  <outline>
+    <component base="uni0043"/>
+    <component base="uni0327" xOffset="93" yOffset="18"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0043</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0043</string>
+  </dict>
+  </lib>
+</glyph>

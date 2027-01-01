@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni00A2" format="2">
+  <advance width="990"/>
+  <unicode hex="00A2"/>
+  <outline>
+    <contour>
+      <point x="868.968" y="1153.7" type="line"/>
+      <point x="797.941" y="954.638" type="line"/>
+      <point x="860.63" y="941.375"/>
+      <point x="914.937" y="914.503"/>
+      <point x="967.478" y="868.208" type="curve"/>
+      <point x="909.661" y="606.541" type="line"/>
+      <point x="831.328" y="606.541" type="line"/>
+      <point x="812.292" y="675.027"/>
+      <point x="788.488" y="723.596"/>
+      <point x="743.275" y="756.617" type="curve"/>
+      <point x="514.754" y="100.44" type="line"/>
+      <point x="550.304" y="99.3747" type="line"/>
+      <point x="638.512" y="98.4126"/>
+      <point x="741.137" y="166.982"/>
+      <point x="823.351" y="241.847" type="curve"/>
+      <point x="885.846" y="111.16" type="line"/>
+      <point x="776.356" y="-10.0068"/>
+      <point x="638.257" y="-83.2841"/>
+      <point x="480.369" y="-83.2809" type="curve" smooth="yes"/>
+      <point x="440.002" y="-83.2809" type="line"/>
+      <point x="377.249" y="-276.67" type="line"/>
+      <point x="182.726" y="-249.899" type="line"/>
+      <point x="250.937" y="-41.0962" type="line"/>
+      <point x="94.3573" y="-4.97807"/>
+      <point x="12.392" y="188.143"/>
+      <point x="17.0678" y="411.747" type="curve" smooth="yes"/>
+      <point x="24.0867" y="739.723"/>
+      <point x="271.833" y="963.828"/>
+      <point x="605.724" y="992.761" type="curve"/>
+      <point x="670.713" y="1175.89" type="line"/>
+    </contour>
+    <contour>
+      <point x="567.793" y="828.043" type="line"/>
+      <point x="416.829" y="814.316"/>
+      <point x="316.823" y="648.184"/>
+      <point x="290.377" y="476.454" type="curve" smooth="yes"/>
+      <point x="270.652" y="349.068"/>
+      <point x="283.007" y="225.709"/>
+      <point x="337.432" y="170.162" type="curve"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

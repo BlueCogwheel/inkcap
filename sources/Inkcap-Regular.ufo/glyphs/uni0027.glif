@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0027" format="2">
+  <advance width="374"/>
+  <unicode hex="0027"/>
+  <outline>
+    <contour>
+      <point x="269.728" y="1382" type="line"/>
+      <point x="230.822" y="922" type="line"/>
+      <point x="143.862" y="922" type="line"/>
+      <point x="104.902" y="1382" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

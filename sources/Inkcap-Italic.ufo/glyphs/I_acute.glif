@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Iacute" format="2">
+  <advance width="930"/>
+  <unicode hex="00CD"/>
+  <outline>
+    <component base="uni0049"/>
+    <component base="acutecomb.case" xOffset="78.04" yOffset="464"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0049</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0049</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni0049+acutecomb.case@uni0049:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

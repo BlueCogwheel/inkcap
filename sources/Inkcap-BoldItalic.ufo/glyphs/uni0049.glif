@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0049" format="2">
+  <advance width="927"/>
+  <unicode hex="0049"/>
+  <anchor x="582.43" y="1489" name="top"/>
+  <outline>
+    <contour>
+      <point x="862.007" y="1397" type="line"/>
+      <point x="850.011" y="1289.08" type="line"/>
+      <point x="781.307" y="1268.8"/>
+      <point x="681.56" y="1256.72"/>
+      <point x="667.813" y="1165.35" type="curve"/>
+      <point x="525.287" y="218.07" type="line"/>
+      <point x="512.49" y="133.03"/>
+      <point x="607.169" y="127.493"/>
+      <point x="667.892" y="116.154" type="curve"/>
+      <point x="654.888" y="0" type="line"/>
+      <point x="65.6034" y="0" type="line"/>
+      <point x="78.6006" y="114.873" type="line"/>
+      <point x="142.24" y="126.21"/>
+      <point x="240.82" y="133.03"/>
+      <point x="253.61" y="218.07" type="curve"/>
+      <point x="397.512" y="1174.47" type="line"/>
+      <point x="411.32" y="1266.25"/>
+      <point x="315.766" y="1267.23"/>
+      <point x="255.987" y="1281.7" type="curve"/>
+      <point x="267.99" y="1397" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

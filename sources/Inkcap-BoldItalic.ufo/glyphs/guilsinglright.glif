@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="guilsinglright" format="2">
+  <advance width="731"/>
+  <unicode hex="203A"/>
+  <outline>
+    <contour>
+      <point x="639.307" y="616.327" type="line"/>
+      <point x="626.089" y="515.873" type="line"/>
+      <point x="213.445" y="118" type="line"/>
+      <point x="78.5019" y="199.109" type="line"/>
+      <point x="341.366" y="569.096" type="line"/>
+      <point x="170.815" y="940.307" type="line"/>
+      <point x="347.23" y="1012" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

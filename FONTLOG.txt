@@ -1,0 +1,38 @@
+Inkcap Serif FONTLOG
+=====================
+
+This file provides detailed information on the Inkcap Serif font software.
+
+Basic Font Information
+----------------------
+
+Inkcap Serif is an original e-ink and low-vision reading serif typeface
+designed and mastered in FontLab 9 by BlueCogwheel.
+
+The release comprises two companion families to ensure clean weight selection
+on Kindle and Kobo e-readers:
+
+- Inkcap (Regular 400, Italic 400, Bold 700, Bold Italic 700)
+- Inkcap Book (Regular 500, Italic 500)
+
+ChangeLog
+---------
+
+01 January 2027 (BlueCogwheel) Inkcap Serif v1.0.0
+- Initial public release.
+- 6 static TrueType fonts (2048 UPM) with legacy kern fallback alongside GPOS
+  (up to 7,799 kern pairs per style) and 6 matching WOFF2 web fonts.
+- 6 editable UFO 3 source packages exported directly from FontLab 9.
+- 12 Xteink X4 Pro / CrossPoint .cpfont bitmap packs (sizes 8, 10, 12, 14, 16, 18)
+  distributed separately in InkcapSerif-v1.0.0-Xteink-cpfont.zip.
+- 276/276 Roman/Italic coverage parity across Western and Central European Latin,
+  figures, punctuation, common Greek math symbols, and math operators.
+- Verified with 18/18 internal optical, spacing, kerning, and e-reader QA gates.
+
+Acknowledgements
+----------------
+
+N: BlueCogwheel
+E: https://github.com/BlueCogwheel/inkcap
+W: https://github.com/BlueCogwheel/inkcap
+D: Original type design, FontLab 9 mastering, and release engineering.

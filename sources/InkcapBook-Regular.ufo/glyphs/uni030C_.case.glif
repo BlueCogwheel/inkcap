@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni030C.case" format="2">
+  <anchor x="621.2" y="1031" name="_top"/>
+  <outline>
+    <contour>
+      <point x="628.827" y="1199.15" type="line"/>
+      <point x="337.923" y="1366.7" type="line"/>
+      <point x="238.218" y="1301.6" type="line"/>
+      <point x="551.409" y="1043" type="line"/>
+      <point x="707.418" y="1043" type="line"/>
+      <point x="1004.19" y="1295.36" type="line"/>
+      <point x="912.693" y="1366.7" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

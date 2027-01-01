@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="gravecomb.case" format="2">
+  <anchor x="500.5" y="1023" name="_top"/>
+  <outline>
+    <contour>
+      <point x="456.225" y="1309.76" type="line" smooth="yes"/>
+      <point x="344.675" y="1314.92"/>
+      <point x="250.375" y="1280.52"/>
+      <point x="225.075" y="1215.16" type="curve"/>
+      <point x="693.125" y="1038" type="line"/>
+      <point x="775.925" y="1072.4" type="line"/>
+      <point x="494.589" y="1281.28" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

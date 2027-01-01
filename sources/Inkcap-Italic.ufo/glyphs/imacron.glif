@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="imacron" format="2">
+  <advance width="494"/>
+  <unicode hex="012B"/>
+  <outline>
+    <component base="dotlessi"/>
+    <component base="uni0304" xOffset="196.03" yOffset="-13"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>dotlessi</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>dotlessi</string>
+  <key>com.fontlab.recipe</key>
+  <string>=dotlessi+uni0304@dotlessi:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

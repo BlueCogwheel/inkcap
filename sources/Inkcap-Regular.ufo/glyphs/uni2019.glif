@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni2019" format="2">
+  <advance width="521"/>
+  <unicode hex="2019"/>
+  <outline>
+    <contour>
+      <point x="254.302" y="1440" type="curve" smooth="yes"/>
+      <point x="355.289" y="1439.99"/>
+      <point x="404.238" y="1351.36"/>
+      <point x="404.238" y="1259.67" type="curve" smooth="yes"/>
+      <point x="404.238" y="1100.75"/>
+      <point x="292.003" y="955.062"/>
+      <point x="155.504" y="886" type="curve"/>
+      <point x="104.454" y="949.09" type="line"/>
+      <point x="182.209" y="1003.59"/>
+      <point x="244.983" y="1078.88"/>
+      <point x="244.983" y="1177.74" type="curve" smooth="yes"/>
+      <point x="244.983" y="1198.36" type="line"/>
+      <point x="182.458" y="1210.39"/>
+      <point x="128.838" y="1246.97"/>
+      <point x="128.838" y="1317.44" type="curve" smooth="yes"/>
+      <point x="128.838" y="1381.78"/>
+      <point x="186.97" y="1440"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>

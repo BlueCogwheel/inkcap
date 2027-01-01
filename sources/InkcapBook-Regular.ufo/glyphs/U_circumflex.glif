@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="Ucircumflex" format="2">
+  <advance width="1410"/>
+  <unicode hex="00DB"/>
+  <outline>
+    <component base="uni0055"/>
+    <component base="uni0302.case" xOffset="73.62" yOffset="453"/>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.autolayer</key>
+  <true/>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  <key>com.fontlab.mcpConstructionDirection</key>
+  <string>ltr</string>
+  <key>com.fontlab.metricsLeft</key>
+  <string>uni0055</string>
+  <key>com.fontlab.metricsRight</key>
+  <string>uni0055</string>
+  <key>com.fontlab.recipe</key>
+  <string>=uni0055+uni0302.case@uni0055:top[_top]</string>
+  </dict>
+  </lib>
+</glyph>

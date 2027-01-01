@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="reflexsubset" format="2">
+  <advance width="1106"/>
+  <unicode hex="2286"/>
+  <outline>
+    <contour>
+      <point x="1043.81" y="1045.03" type="curve"/>
+      <point x="1039.55" y="985.393"/>
+      <point x="1025.25" y="929.909"/>
+      <point x="1006.94" y="874.281" type="curve"/>
+      <point x="633.575" y="883.628" type="line"/>
+      <point x="454.68" y="885.224"/>
+      <point x="293.966" y="808.56"/>
+      <point x="293.966" y="606.947" type="curve" smooth="yes"/>
+      <point x="293.966" y="479.757"/>
+      <point x="391.606" y="407.21"/>
+      <point x="512.717" y="407.21" type="curve" smooth="yes"/>
+      <point x="688.311" y="407.21" type="line"/>
+      <point x="952.205" y="413.202" type="line"/>
+      <point x="918.026" y="248.208" type="line"/>
+      <point x="523.867" y="248.208" type="line"/>
+      <point x="321.639" y="248.21"/>
+      <point x="104.815" y="341.511"/>
+      <point x="104.814" y="573.722" type="curve" smooth="yes"/>
+      <point x="104.814" y="615.584" type="line"/>
+      <point x="104.814" y="665.521"/>
+      <point x="118.337" y="720.718"/>
+      <point x="134.753" y="763.5" type="curve" smooth="yes"/>
+      <point x="242.202" y="1017.17"/>
+      <point x="497.949" y="1047"/>
+      <point x="755.481" y="1047" type="curve" smooth="yes"/>
+      <point x="853.984" y="1047"/>
+      <point x="952.488" y="1043.02"/>
+    </contour>
+    <contour>
+      <point x="914.027" y="174.964" type="line"/>
+      <point x="908.089" y="111.999"/>
+      <point x="895.124" y="55.6025"/>
+      <point x="877.153" y="-1" type="curve"/>
+      <point x="513.803" y="-1" type="line"/>
+      <point x="62.3691" y="-7" type="line"/>
+      <point x="62.3704" y="58.0392"/>
+      <point x="78.8172" y="114.349"/>
+      <point x="98.3237" y="173.034" type="curve"/>
+      <point x="561.155" y="167" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+  <dict>
+  <key>com.fontlab.caretAnchors</key>
+  <true/>
+  </dict>
+  </lib>
+</glyph>
